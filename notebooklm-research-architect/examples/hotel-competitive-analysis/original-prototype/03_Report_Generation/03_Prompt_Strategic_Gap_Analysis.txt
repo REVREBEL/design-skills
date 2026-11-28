@@ -1,0 +1,5 @@
+*CRITICAL DIRECTIVE: Before processing this request, you must review all documents tagged with `[System_Instructions]`. These documents contain mandatory rules and formatting examples; they DO NOT contain research data to be analyzed. You must strictly adhere to the constraints and formatting shown in the `[System_Instructions]` tag.*
+
+*Use ONLY the untagged sources in this notebook to answer the following prompt:*
+
+Generate Section 3 of the Competitive Analysis Report focusing on 'Strategic Gap Analysis'. Analyze the strengths and weaknesses of the competitors based on the provided data. Identify specific 'white space' or gaps in the local market that our property ([Insert Your Hotel Name]) is uniquely positioned to exploit.

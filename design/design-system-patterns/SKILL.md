@@ -1,6 +1,9 @@
 ---
-name: design-system-patterns
-description: Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. Use when creating design tokens, implementing theme switching, building component libraries, or establishing design system foundations.
+name: "design-system-patterns"
+description: "Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. Use when creating design tokens, implementing theme switching, building component libraries, or establishing design system foundations."
+source: "community_canonical"
+risk: "unknown"
+license: "not_declared_upstream"
 ---
 # Design System Patterns
 
@@ -92,7 +95,7 @@ const tokens = {
 
 ## Detailed patterns and worked examples
 
-Detailed pattern documentation lives in `references/details.md`. Read that file when the navigation tier above is insufficient.
+The original detailed patterns reference was not supplied. For deeper bundled guidance, consult [Design System Architect](../design-system-architect/GUIDE.md), [Design Token](../design-token/GUIDE.md), [Theming System](../theming-system/GUIDE.md), and [Pattern Library](../pattern-library/GUIDE.md). These complement rather than reproduce the missing reference.
 
 ## Best Practices
 

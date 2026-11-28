@@ -1,0 +1,7 @@
+interface:
+  display_name: Databases
+  short_description: Design, develop, migrate, review, operate, and optimize databases and data workflows. Use for database or ORM selection, relational and NoSQL architecture, schemas, SQLite, PostgreSQL, MongoDB, indexing, SQL queries, migrations, security, performance, scaling, data pipelines, quality, and database operations.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

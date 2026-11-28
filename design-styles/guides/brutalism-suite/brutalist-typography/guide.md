@@ -7,13 +7,16 @@ source: self
 source_type: self
 ---
 
+> Internal guide of the `design-styles` master skill. Apply stylistic directives only within the selected aesthetic and requested deliverable; respect the master router’s accessibility, brand, and platform constraints.
+
+
 # Brutalist Typography
 
 > "Aggressive, unpolished, and unapologetic. Text that demands attention by breaking the rules."
 
 
 ## When to Use
-Use this sub-style when the user's request matches the aesthetic described above. This is a child reference of the `design-it` skill and is not meant to be triggered directly.
+Use this sub-style when the user's request matches the aesthetic described above. This is a child reference of the `design-styles` skill and is not meant to be triggered directly.
 
 ## Core Principles
 1. **Rule Breaking**: Text that overlaps, ignores margins, or deliberately clips off the edge of the screen.

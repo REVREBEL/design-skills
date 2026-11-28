@@ -1,0 +1,7 @@
+interface:
+  display_name: Fumadocs
+  short_description: Route Fumadocs documentation site implementation, MDX authoring, component documentation, registry integration, theming, search, localization, article imports and troubleshooting to specialist guides and upstream references..
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

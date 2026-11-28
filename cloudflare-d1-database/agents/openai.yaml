@@ -1,0 +1,4 @@
+interface:
+  display_name: Cloudflare D1
+  short_description: Build and troubleshoot Cloudflare D1 databases
+  default_prompt: Use $cloudflare-d1 to build, migrate, query, or troubleshoot a Cloudflare D1 database.

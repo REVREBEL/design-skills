@@ -1,0 +1,49 @@
+# Headless
+
+Reconstructed from the bundled snapshot; titles and descriptions are taken from source frontmatter where available.
+
+- [Breadcrumb](<../docs/headless/components/breadcrumb.mdx>) — The navigation component at the top of the screen
+- [Components](<../docs/headless/components/index.mdx>) — Blocks for your docs
+- [Link](<../docs/headless/components/link.mdx>) — A Link component that handles external links
+- [docs/headless/components/meta.json](<../docs/headless/components/meta.json>)
+- [TOC](<../docs/headless/components/toc.mdx>) — Table of Contents
+- [Content Collections](<../docs/headless/content-collections/index.mdx>) — Use Content Collections for Fumadocs
+- [Introduction](<../docs/headless/index.mdx>) — Getting started with core library
+- [Configuration](<../docs/headless/internationalization/config.mdx>) — Shared i18n configuration
+- [Middleware](<../docs/headless/internationalization/middleware.mdx>) — Next.js proxy for implementing i18n routing
+- [Headings](<../docs/headless/mdx/headings.mdx>) — Process headings from your document
+- [MDX Plugins](<../docs/headless/mdx/index.mdx>) — Useful remark & rehype plugins for your docs.
+- [Package Install](<../docs/headless/mdx/install.mdx>) — Generate code blocks for installing packages
+- [docs/headless/mdx/meta.json](<../docs/headless/mdx/meta.json>)
+- [Rehype Code](<../docs/headless/mdx/rehype-code.mdx>) — Code syntax highlighter
+- [Remark Admonition](<../docs/headless/mdx/remark-admonition.mdx>) — Use Admonition in Fumadocs
+- [Remark Image](<../docs/headless/mdx/remark-image.mdx>) — Adding size attributes to images.
+- [Remark LLMs](<../docs/headless/mdx/remark-llms.mdx>) — Generate markdown for LLM consumption with customizable placeholders
+- [Remark Files](<../docs/headless/mdx/remark-mdx-files.mdx>) — Generate files from codeblocks.
+- [Remark NPM](<../docs/headless/mdx/remark-npm.mdx>) — Generate code blocks for package managers
+- [Remark Steps](<../docs/headless/mdx/remark-steps.mdx>) — Generate steps from headings
+- [Remark TS to JS](<../docs/headless/mdx/remark-ts2js.mdx>) — A remark plugin to transform TypeScript codeblocks into two tabs of codeblock with its JavaScript variant.
+- [Remark Structure](<../docs/headless/mdx/structure.mdx>) — Extract information from your documents, useful for implementing document search
+- [docs/headless/meta.json](<../docs/headless/meta.json>)
+- [Page Slugs & Page Tree](<../docs/headless/page-conventions.mdx>) — Customize generated page slugs and page tree.
+- [Page Tree](<../docs/headless/page-tree.mdx>) — The structure of page tree.
+- [docs/headless/search/.static-route-example.mdx](<../docs/headless/search/.static-route-example.mdx>)
+- [docs/headless/search/.static-route-output.mdx](<../docs/headless/search/.static-route-output.mdx>)
+- [Algolia Search](<../docs/headless/search/algolia.mdx>) — Integrate Algolia Search with Fumadocs
+- [FlexSearch](<../docs/headless/search/flexsearch.mdx>) — Fast & minimal document search
+- [Search](<../docs/headless/search/index.mdx>) — Configure Search in Fumadocs
+- [Mixedbread](<../docs/headless/search/mixedbread.mdx>) — Integrate Mixedbread Search with Fumadocs
+- [Orama Cloud](<../docs/headless/search/orama-cloud.mdx>) — Integrate with Orama Cloud
+- [Built-in Search](<../docs/headless/search/orama.mdx>) — Built-in document search of Fumadocs
+- [Trieve Search](<../docs/headless/search/trieve.mdx>) — Integrate Trieve Search with Fumadocs
+- [Typesense Search](<../docs/headless/search/typesense.mdx>) — Integrate Typesense Search with Fumadocs
+- [Loader API](<../docs/headless/source-api/index.mdx>) — Turn content sources into a unified interface
+- [Loader Plugins](<../docs/headless/source-api/plugins.mdx>) — Extend Loader API
+- [Source](<../docs/headless/source-api/source.mdx>) — Setup sources for Loader API
+- [Get TOC](<../docs/headless/utils/get-toc.mdx>) — Parse Table of contents from markdown/mdx content
+- [Last Modified Time](<../docs/headless/utils/git-last-edit.mdx>) — Get the last edit time of a file in Github repository
+- [Utilities](<../docs/headless/utils/index.mdx>) — Utilities to provide extra functionality to your docs
+- [docs/headless/utils/meta.json](<../docs/headless/utils/meta.json>)
+- [Negotiation](<../docs/headless/utils/negotiation.mdx>) — Tiny wrapper for negotiation features.
+- [Page Tree Utils](<../docs/headless/utils/page-tree.mdx>) — Common utilities to interact with page tree.
+- [Shiki (Internal)](<../docs/headless/utils/shiki.mdx>) — Manage the Shiki instances.

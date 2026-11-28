@@ -1,0 +1,7 @@
+interface:
+  display_name: Design Style
+  short_description: Select and implement a visual aesthetic for web, mobile, product UI, editorial design, or brand illustration. Use for glassmorphism, neumorphism, skeuomorphism, retro design, retro futurism, Frutiger Aero, brutalism, neo-brutalism, brutalist typography, industrial brutalism, minimalist UI, illustration style, and cross-style theming architecture.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

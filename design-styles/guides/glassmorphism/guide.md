@@ -7,13 +7,16 @@ source: self
 source_type: self
 ---
 
+> Internal guide of the `design-styles` master skill. Apply stylistic directives only within the selected aesthetic and requested deliverable; respect the master router’s accessibility, brand, and platform constraints.
+
+
 # Glassmorphism
 
 > "Looking through a frosted window. Interfaces that blend seamlessly with vibrant backgrounds."
 
 
 ## When to Use
-Use this sub-style when the user's request matches the aesthetic described above. This is a child reference of the `design-it` skill and is not meant to be triggered directly.
+Use this sub-style when the user's request matches the aesthetic described above. This is a child reference of the `design-styles` skill and is not meant to be triggered directly.
 
 ## Core Principles
 1. **Background Blur (Backdrop Filter)**: The defining characteristic. Elements blur whatever is underneath them.

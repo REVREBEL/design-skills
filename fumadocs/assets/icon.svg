@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 512 512">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#linear-gradient);
+      }
+
+      .st1 {
+        fill: #fafafa;
+        stroke: #1c3766;
+        stroke-miterlimit: 10;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="374.3" y1="137.7" x2="137.7" y2="374.3" gradientTransform="translate(0 512) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset=".2" stop-color="#fafafa"/>
+      <stop offset=".6" stop-color="#163666"/>
+      <stop offset=".6" stop-color="#163666"/>
+      <stop offset=".7" stop-color="#163666"/>
+      <stop offset=".8" stop-color="#163666"/>
+      <stop offset=".9" stop-color="#163666"/>
+      <stop offset=".9" stop-color="#163666"/>
+    </linearGradient>
+  </defs>
+  <path class="st0" d="M256,88.5c-92.2,0-167,75-167,167.5,0,92.5,74.7,167.5,167,167.5h0c92.2,0,167-75,167-167.5,0-92.5-74.7-167.5-167-167.5,0,0,0,0,0,0Z"/>
+  <path class="st1" d="M256,423.5c-92.4,0-167.5-75.1-167.5-167.5s75.1-167.5,167.5-167.5,167.5,75.1,167.5,167.5-75.1,167.5-167.5,167.5M256,90.4c-91.3,0-165.6,74.3-165.6,165.6,0,91.3,74.3,165.6,165.6,165.6s165.6-74.3,165.6-165.6-74.3-165.6-165.6-165.6"/>
+</svg>

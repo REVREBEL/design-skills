@@ -24,9 +24,11 @@ Use this workflow when:
 
 ## Workflow Phases
 
+Bundled resources: [scaffolding](../python-development-python-scaffold/GUIDE.md), [FastAPI template](resources/TEMPLATE.md), [testing](../python-testing-patterns/GUIDE.md), [packaging](../python-packaging/GUIDE.md), and [error analysis](../../references/error-analysis-and-resolution.md). Other named skills below are optional external capabilities, not bundled or required; perform their described actions directly if unavailable.
+
 ### Phase 1: Project Setup
 
-#### Skills to Invoke
+#### Internal guides and optional external capabilities
 - `app-builder` - Application scaffolding
 - `python-development-python-scaffold` - Python scaffolding
 - `fastapi-templates` - FastAPI templates
@@ -41,16 +43,16 @@ Use this workflow when:
 
 #### Copy-Paste Prompts
 ```
-Use @fastapi-templates to scaffold a new FastAPI project
+Consult resources/TEMPLATE.md to scaffold a new FastAPI project
 ```
 
 ```
-Use @python-development-python-scaffold to set up Python project structure
+Consult ../python-development-python-scaffold/GUIDE.md to set up Python project structure
 ```
 
 ### Phase 2: Database Setup
 
-#### Skills to Invoke
+#### Internal guides and optional external capabilities
 - `prisma-expert` - Prisma ORM (alternative)
 - `database-design` - Schema design
 - `postgresql` - PostgreSQL setup
@@ -74,7 +76,7 @@ Use @pydantic-models-py to create Pydantic models for API
 
 ### Phase 3: API Routes
 
-#### Skills to Invoke
+#### Internal guides and optional external capabilities
 - `fastapi-router-py` - FastAPI routers
 - `api-design-principles` - API design
 - `api-patterns` - API patterns
@@ -97,7 +99,7 @@ Use @api-design-principles to design RESTful API
 
 ### Phase 4: Authentication
 
-#### Skills to Invoke
+#### Internal guides and optional external capabilities
 - `auth-implementation-patterns` - Authentication
 - `api-security-best-practices` - API security
 
@@ -115,7 +117,7 @@ Use @auth-implementation-patterns to implement JWT authentication
 
 ### Phase 5: Error Handling
 
-#### Skills to Invoke
+#### Internal guides and optional external capabilities
 - `fastapi-pro` - FastAPI patterns
 - `error-handling-patterns` - Error handling
 
@@ -133,7 +135,7 @@ Use @fastapi-pro to implement comprehensive error handling
 
 ### Phase 6: Testing
 
-#### Skills to Invoke
+#### Internal guides and optional external capabilities
 - `python-testing-patterns` - pytest testing
 - `api-testing-observability-api-mock` - API testing
 
@@ -146,12 +148,12 @@ Use @fastapi-pro to implement comprehensive error handling
 
 #### Copy-Paste Prompts
 ```
-Use @python-testing-patterns to write pytest tests for FastAPI
+Consult ../python-testing-patterns/GUIDE.md to write pytest tests for FastAPI
 ```
 
 ### Phase 7: Documentation
 
-#### Skills to Invoke
+#### Internal guides and optional external capabilities
 - `api-documenter` - API documentation
 - `openapi-spec-generation` - OpenAPI specs
 
@@ -169,7 +171,7 @@ Use @api-documenter to generate comprehensive API documentation
 
 ### Phase 8: Deployment
 
-#### Skills to Invoke
+#### Internal guides and optional external capabilities
 - `deployment-engineer` - Deployment
 - `docker-expert` - Containerization
 

@@ -3,6 +3,8 @@ name: core-components
 description: "Core component library and design system patterns. Use when building UI, using design tokens, or working with the component library."
 risk: unknown
 source: community
+additional_source: community_canonical
+additional_source_license: not_declared_upstream
 date_added: "2026-02-27"
 ---
 
@@ -267,9 +269,14 @@ const Card = ({ padding = '$4', variant = 'elevated', children }: CardProps) => 
 - **storybook**: Document component variants
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use this guide when building UI, using design tokens, working with the core component library, or producing component showcases.
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.
 - Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
 - Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.
+
+### Additional showcase limitations
+- Use this skill only when the task clearly matches its upstream source and local project context.
+- Verify commands, generated code, dependencies, credentials, and external service behavior before applying changes.
+- Do not treat examples as a substitute for environment-specific tests, security review, or user approval for destructive or costly actions.

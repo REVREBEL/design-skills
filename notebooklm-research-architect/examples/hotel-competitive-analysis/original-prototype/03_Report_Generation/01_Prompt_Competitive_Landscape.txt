@@ -1,0 +1,5 @@
+*CRITICAL DIRECTIVE: Before processing this request, you must review all documents tagged with `[System_Instructions]`. These documents contain mandatory rules and formatting examples; they DO NOT contain research data to be analyzed. You must strictly adhere to the constraints and formatting shown in the `[System_Instructions]` tag.*
+
+*Use ONLY the untagged sources in this notebook to answer the following prompt:*
+
+Generate Section 1 of the Competitive Analysis Report focusing on 'The Competitive Landscape'. Provide an overview of the 4-6 identified competitors. For each, detail their location relative to our property, their core marketing angle/vibe, and their primary target demographic.

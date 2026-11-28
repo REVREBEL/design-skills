@@ -1,0 +1,9 @@
+Execute a comprehensive web search to identify the primary direct and indirect competitors for **[Insert Your Hotel Name]**, located in **[Insert City/Neighborhood]**.
+
+Focus on properties that match this profile:
+* **Concept:** [e.g., 50-room boutique design hotel]
+* **Target Guest:** [e.g., Upscale millennial leisure couples]
+* **Price Tier:** [e.g., Luxury/Upper-upscale]
+* **Radius:** Within a [e.g., 3-mile] radius.
+
+Identify at least 4-6 competing properties. Do not write a report; just gather and add the sources to this notebook. Ensure these new sources are NOT tagged with `[System_Instructions]`.

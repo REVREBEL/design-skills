@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenChamber"
+  short_description: "Work across OpenChamber workflows"
+  default_prompt: "Use $openchamber to help with this OpenChamber task."

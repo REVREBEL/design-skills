@@ -1,0 +1,3 @@
+# Fumadocs master skill
+
+Install the outer SKILL.md with its complete directory. Internal GUIDE.md files are selectively loaded references, not independent skills. Seven specialist guides and the upstream snapshot are retained. Seven category indexes were reconstructed from local files, not recovered upstream originals. Original source metadata and licenses are retained where supplied. Article importer and 8-bit workflows are scoped to applicable project configurations; underlying examples are preserved. The Python test was updated to expect GUIDE.md. No application builds or external extraction tests are implied.

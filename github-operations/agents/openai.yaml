@@ -1,0 +1,8 @@
+interface:
+  display_name: GitHub Operations
+  short_description: Route Git and GitHub work across repository inspection, branches, commits, publication, issues, pull requests, Actions, security review, feature tracking, repository presence, and llms.txt maintenance.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true
+  

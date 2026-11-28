@@ -20,7 +20,7 @@ Comprehensive testing approaches for Temporal workflows using pytest, progressiv
 - Clarify goals, constraints, and required inputs.
 - Apply relevant best practices and validate outcomes.
 - Provide actionable steps and verification.
-- If detailed examples are required, open `resources/implementation-playbook.md`.
+- For detailed testing examples, consult [unit-testing](resources/unit-testing.md), [integration-testing](resources/integration-testing.md), [replay-testing](resources/replay-testing.md), [local-setup](resources/local-setup.md).
 
 ## Use this skill when
 

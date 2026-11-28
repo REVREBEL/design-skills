@@ -47,7 +47,7 @@ Keep the slide count realistic for the requested audience and avoid filler slide
 Write a complete script that:
 
 - imports `Presentation` from `python-pptx`
-- creates the deck
+- creates the deck (assume `pip install python-pptx` in an appropriate environment)
 - selects appropriate built-in layouts
 - writes real titles and bullet points
 - saves the file with a clear filename
@@ -100,7 +100,7 @@ Output: A python-pptx script with executive-friendly slide titles, concise bulle
 - **Problem:** The script forgets to save or print a completion message  
   **Solution:** Always end with `prs.save(...)` and a short success print
 
-## Related Skills
+## Optional external capabilities (not bundled)
 
 - `@pptx-official` - Use when the task is about inspecting or editing existing PowerPoint files
 - `@docx-official` - Use when the requested output should be a document instead of a slide deck

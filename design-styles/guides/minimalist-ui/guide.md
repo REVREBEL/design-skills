@@ -11,6 +11,9 @@ author: Leonxlnx
 tags: [frontend, design, minimalism, ui]
 tools: [claude, cursor, codex, antigravity]
 ---
+
+> Internal guide of the `design-styles` master skill. Apply stylistic directives only within the selected aesthetic and requested deliverable; respect the master router’s accessibility, brand, and platform constraints.
+
 # Protocol: Premium Utilitarian Minimalism UI Architect
 
 ## When to Use

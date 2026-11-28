@@ -3,6 +3,9 @@ name: industrial-brutalist-ui
 description: Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints.
 ---
 
+> Internal guide of the `design-styles` master skill. Apply stylistic directives only within the selected aesthetic and requested deliverable; respect the master router’s accessibility, brand, and platform constraints.
+
+
 # SKILL: Industrial Brutalism & Tactical Telemetry UI
 
 ## 1. Skill Meta

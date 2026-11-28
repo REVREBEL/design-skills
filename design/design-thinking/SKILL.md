@@ -1,15 +1,6 @@
----
-name: design-thinking
-description: Direction and intent for frontend design. Use with design when defining purpose, tone, domain, color world, and review bar; includes cross-domain lens from cinema, architecture, marketing, UX, automotive, industrial design.
-risk: unknown
-source: https://github.com/connerkward/ckw-design-skill/tree/main/design-thinking
-source_repo: connerkward/ckw-design-skill
-source_type: community
-date_added: 2026-07-01
-license: MIT
-license_source: https://github.com/connerkward/ckw-design-skill/blob/main/LICENSE
-author: Conner K Ward
----
+# Specialist guidance
+
+Scope: Apply this guide only for the selected task; user requirements, existing brand, accessibility and platform constraints take precedence over aesthetic defaults.
 
 # Design thinking
 ## When to Use
@@ -107,3 +98,5 @@ When defining direction, choose which disciplines fit the product and apply 2–
 - Use this skill only when the task clearly matches its upstream source and local project context.
 - Verify commands, generated code, dependencies, credentials, and external service behavior before applying changes.
 - Do not treat examples as a substitute for environment-specific tests, security review, or user approval for destructive or costly actions.
+
+<!-- Original source metadata retained in the package source inventory. -->

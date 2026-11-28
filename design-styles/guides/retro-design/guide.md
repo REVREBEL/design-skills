@@ -7,13 +7,23 @@ source: self
 source_type: self
 ---
 
+> Internal guide of the `design-styles` master skill. Apply stylistic directives only within the selected aesthetic and requested deliverable; respect the master router’s accessibility, brand, and platform constraints.
+
+
 # Retro Design
 
 > "A warm, analog feeling. Nostalgia through muted tones, grain, and classic typography."
 
 
+## Bundled texture assets
+
+- [Noise texture](assets/noise-texture.png) — web grain overlay.
+- [Film grain](assets/film_grain.png) — analog texture for web and native examples.
+
+Copy these assets into the target project before using the examples. CSS URLs are relative to the deployed stylesheet; React Native requires a module-relative asset path. For SwiftUI, add `film_grain` to the asset catalog; for Android, place it in the drawable resources; for Flutter, declare the asset in `pubspec.yaml`. Adjust paths to the project layout. Preserve original asset bytes.
+
 ## When to Use
-Use this sub-style when the user's request matches the aesthetic described above. This is a child reference of the `design-it` skill and is not meant to be triggered directly.
+Use this sub-style when the user's request matches the aesthetic described above. This is a child reference of the `design-styles` skill and is not meant to be triggered directly.
 
 ## Core Principles
 1. **Warm, Analog Color Palettes**: Colors look faded by the sun or printed on aged paper.
@@ -35,7 +45,7 @@ body {
   font-family: 'Georgia', serif;
   
   /* Apply a subtle noise overlay using a pseudo-element or background image */
-  background-image: url('noise-texture.png');
+  background-image: url('assets/noise-texture.png');
   background-blend-mode: multiply;
 }
 
@@ -182,7 +192,7 @@ class RetroCard extends StatelessWidget {
 const RetroCard = () => {
   return (
     <ImageBackground 
-      source={require('./film_grain.png')}
+      source={require('./assets/film_grain.png')}
       style={{ flex: 1, backgroundColor: '#F4E8D1', padding: 24, justifyContent: 'center' }}
       imageStyle={{ opacity: 0.3, tintColor: '#3E2723' }}
     >

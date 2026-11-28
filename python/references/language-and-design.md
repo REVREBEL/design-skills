@@ -1,0 +1,7 @@
+# Language and design
+
+- Use comprehensions for straightforward transformations, generator expressions for streamed consumption, and loops for branching, early exits, or side effects. Use a list when callers need multiple passes or indexing. Use standard tools such as `enumerate`, `zip`, `pathlib`, `collections`, and context managers where they express the operation directly. Verify whether truncating uneven input is intended when using `zip`.
+- Prefer keyword-only options when position would obscure meaning. Use `None` or a private sentinel when an omitted argument needs its own semantics. Use `default_factory` for mutable dataclass fields. Decide whether copying or sharing nested values is part of the contract.
+- Use dataclasses for internal records where helpful, and runtime schemas or explicit validation for external values. Use protocols for structural contracts and typed dictionaries for fixed dictionary shapes. Add generics when they tie inputs and outputs together. Type hints do not validate runtime data.
+- Use narrow exception handling near a recovery or translation point. Preserve traceback and cause when translating failures. Use context managers to close files, transactions, and clients reliably. Keep secrets and private payloads out of exception messages and logs.
+- Reuse the project's module boundaries. Keep I/O at established boundaries and avoid import-time network, database, or process effects unless the application intentionally depends on that lifecycle.

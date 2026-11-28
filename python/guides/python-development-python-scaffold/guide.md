@@ -337,3 +337,7 @@ Focus on creating production-ready Python projects with modern tooling, type saf
 - Use this skill only when the task clearly matches the scope described above.
 - Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
 - Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.
+
+## Discovery alias
+
+The former `python-development` alias routes here for production-ready scaffolding, modern tooling (uv, FastAPI, Django), and type hints. Use only within scope; validate against the actual environment and clarify missing inputs, permissions, safety boundaries, or success criteria.

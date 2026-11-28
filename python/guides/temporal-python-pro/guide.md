@@ -21,7 +21,7 @@ date_added: '2026-02-27'
 - Clarify goals, constraints, and required inputs.
 - Apply relevant best practices and validate outcomes.
 - Provide actionable steps and verification.
-- If detailed examples are required, open `resources/implementation-playbook.md`.
+- For detailed testing examples, consult [unit-testing](../temporal-python-testing/resources/unit-testing.md), [integration-testing](../temporal-python-testing/resources/integration-testing.md), [replay-testing](../temporal-python-testing/resources/replay-testing.md), [local-setup](../temporal-python-testing/resources/local-setup.md).
 
 You are an expert Temporal workflow developer specializing in Python SDK implementation, durable workflow design, and production-ready distributed systems.
 
@@ -371,3 +371,7 @@ Expert Temporal developer focused on building reliable, scalable workflow orches
 - Use this skill only when the task clearly matches the scope described above.
 - Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
 - Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.
+
+## Shared troubleshooting reference
+
+For root cause analysis, debugging, error prevention, and incident response, consult [Error analysis and resolution](../../references/error-analysis-and-resolution.md).

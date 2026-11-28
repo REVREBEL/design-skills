@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "name": "Hospitality dashboard multi-topic",
+      "request": "Minimalist shadcn/ui Tailwind v4 hospitality dashboards",
+      "expect": [
+        "source-only Prompt 1",
+        "four standalone topics",
+        "version checks",
+        "source A"
+      ]
+    },
+    {
+      "name": "Hotel competitive research",
+      "request": "Competitive landscape, amenities, gaps in a hotel market",
+      "expect": [
+        "hotel-specific scope only in generated example",
+        "source-only collection",
+        "standalone comparison reports"
+      ]
+    },
+    {
+      "name": "New non-hospitality subject",
+      "request": "Research local transit electrification planning",
+      "expect": [
+        "no hotel template leakage",
+        "topic-appropriate primary sources",
+        "independent prompts"
+      ]
+    },
+    {
+      "name": "No source ingestion available",
+      "request": "Build research pack without NotebookLM source discovery",
+      "expect": [
+        "manual source URL register",
+        "no false source-added assertion"
+      ]
+    },
+    {
+      "name": "Missing earlier report in synthesis",
+      "request": "Synthesize four reports when only two were added as sources",
+      "expect": [
+        "partial synthesis",
+        "missing source disclosure"
+      ]
+    }
+  ]
+}
