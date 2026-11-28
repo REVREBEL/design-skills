@@ -1,21 +1,14 @@
 ---
-<<<<<<< HEAD
-name: react-master
-description: Design, implement, review, debug, and modernize React applications, components, and hooks. Use for React and TSX composition, effects, state management, forms, accessibility, async UI, testing, profiling and performance, SSR and hydration, Next.js App Router and Server Components, Vite setup and production builds, React upgrades, and typed React Flow diagrams.
----
-
-# React Master
-
-## Workflow
-
-1. Identify the installed React, renderer, framework, and relevant library versions. Inspect the affected component tree, route, state ownership, project conventions, and existing checks. Keep generic React guidance separate from APIs that require a specific framework or version.
-2. Reproduce the behavior through the normal app entry point. Identify the user interaction or render that triggers it and distinguish state identity, synchronization, data fetching, hydration, and rendering cost.
-3. Keep rendering pure and place state at its nearest shared owner. Derive values during render and keep interaction-driven work in event handlers. Use effects for external synchronization with matching cleanup. Follow the installed React version's rules for hooks.
-4. Build the smallest change that preserves component contracts and the project's design system. Cover interaction, focus, pending, empty, error, and recovery states where the feature needs them. Reuse the project's framework data APIs, cache, and tooling.
-5. Verify the affected user path with existing checks. Include realistic keyboard interaction and async failure cases when relevant. For server-rendered changes, test a fresh load and client navigation. For performance, compare the same interaction before and after. Report the checks actually run.
-=======
-name: react
-description: "Master router for React and Next.js development, components, hooks, performance, state management, UI patterns, React Flow, TypeScript, and modernization. Read focused internal guides for the relevant task. Subjects include design, implementation, review, debugging, modernizing React applications, components, and hooks. Additionally, use for React and TSX composition, effects, state management, forms, accessibility, async UI, testing, profiling and performance, SSR and hydration, Next.js App Router and Server Components, Vite setup and production builds, React upgrades, and typed React Flow diagrams, React Native and Expo architecture, native navigation, animations, lists, and mobile performance."
+name: "react"
+description: >-
+  Master router for React and Next.js development, components, hooks, performance, state management,
+  UI patterns, React Flow, TypeScript, and modernization. Read focused internal guides for the
+  relevant task. Subjects include design, implementation, review, debugging, modernizing React
+  applications, components, and hooks. Additionally, use for React and TSX composition, effects, state
+  management, forms, accessibility, async UI, testing, profiling and performance, SSR and hydration,
+  Next.js App Router and Server Components, Vite setup and production builds, React upgrades, and
+  typed React Flow diagrams, React Native and Expo architecture, native navigation, animations, lists,
+  and mobile performance.
 ---
 
 # React: Master Skill Router
@@ -97,7 +90,6 @@ One discoverable skill with focused, internal references. Select the smallest re
 
 Additional `rules/`, `references/`, `resources/`, `agents/`, and `AGENTS.md` content resides alongside each guide. These are reference material, not separately installable skills.
 
->>>>>>> 0ff0f54 (Commit)
 
 ## References
 
