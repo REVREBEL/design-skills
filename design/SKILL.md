@@ -1,6 +1,7 @@
 ---
 name: design
-description: Design strategy, rationale, design thinking, frontend direction, critique, taste, redesign, design loops and emotional experience. Route to specialist guidance for visual and product design tasks.
+description: >-
+  Design strategy, rationale, design thinking, frontend direction, critique, taste, redesign, design loops and emotional experience. Route to specialist guidance for visual and product design tasks.
 ---
 
 # Design
