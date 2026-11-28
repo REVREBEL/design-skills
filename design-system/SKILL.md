@@ -1,9 +1,8 @@
 ---
-name: design-system
+name: "design-system"
 description: >-
   Design, implement, audit and govern design systems, including token architecture, accessible color palettes, theming, component patterns, icons, motion, naming, localization, and artifact theme selection.
 ---
-
 # Design System Master Router
 
 Use this entry point to select specialist guidance. Inspect existing project standards and requirements first. Load only the relevant guide(s), then follow their local resources. User requirements, accessibility, established project contracts and actual runtime capabilities govern specialist advice. Treat examples as starting points, not verified project output. Do not require external agents or tools; use equivalents where available. Keep artifact styling separate from production system engineering.
