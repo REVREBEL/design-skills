@@ -1,0 +1,3 @@
+# Cloudflare plugin — local extended edition
+
+Based on the supplied official Cloudflare plugin version 1.0.4. All original plugin files, manifests and 24 official skills are unchanged. This private/local extension adds one skill, `cloudflare-extended`, with 27 supplemental product reference collections, optional Membrane guidance and reference-only implementation extracts. It is not an official Cloudflare release. The existing manifests discover the skills directory; use the local archive rather than the upstream marketplace URL to install this extended edition. Do not install alongside another plugin with the same identity unless the host supports that. Official MCP endpoint unchanged. See the supplemental source inventory for licensing limitations.

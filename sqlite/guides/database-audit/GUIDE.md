@@ -1,0 +1,7 @@
+# Database audit
+
+## Workflow
+Use the complete shared [92-control audit criteria](../../references/database-audit-criteria.md), [checklist](../../templates/database-audit-checklist.md) and [findings report](../../templates/database-audit-report.md). Confirm identity, access, scope, tenant, version and evidence window. Inspect sqlite_schema, table_xinfo, foreign_key_list, index_list and index_xinfo, migration records and application contracts. Record all objects and actual DDL; check FK enforcement on relevant connections and run approved bounded foreign_key_check/quick_check when suitable. Data profiling must establish grain and use redacted aggregate evidence, including nulls, duplicates, type anomalies, orphan records and cross-tenant links. Distinguish structural observations from business-rule violations. The local inspection utility supplies partial evidence only; mark unsupported or unperformed controls NOT TESTED. Assign severity, confidence and control status independently, and produce actionable findings with exact evidence, correction, migration/rollback and acceptance criteria. Read [SQLite audit patterns](../../references/sqlite-d1-audit-patterns.md) and [analyzer source](../../references/upstream/sqlite-analyzer/SOURCE.md).
+
+## Deliverable
+Return exact scope, evidence, proposed or authorized changes, applicable tests, findings and actionable recommendations with acceptance criteria. Do not claim unsupported capabilities or untested behavior.

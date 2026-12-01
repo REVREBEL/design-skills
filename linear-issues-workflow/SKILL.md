@@ -1,10 +1,6 @@
 ---
-name: "linear-issues-workflow"
-description: >-
-  Entry-point router for Antigravity tasks received through Linear. Use to select a work-order type
-  and the appropriate lifecycle skill for research, audits, validation, implementation, documentation,
-  deployment, review and final completion; discover repository Git scripts and available Linear and
-  GitHub MCP tools.
+name: linear-issues-workflow
+description: Entry-point router for Antigravity tasks received through Linear. Use to select a work-order type and the appropriate lifecycle skill for research, audits, validation, implementation, documentation, deployment, review and final completion; discover repository Git scripts and available Linear and GitHub MCP tools.
 ---
 
 # Linear Agent Workflow

@@ -1,0 +1,12 @@
+# ADR: [decision]
+- ID / date / status (proposed, accepted, superseded):
+- Decision owner / approver:
+- Context and semantic objective:
+- Relevant contract IDs / versions:
+- Options and trade-offs:
+- Decision and rationale:
+- Domain ownership and dependency rules:
+- Compatibility and security effects:
+- Validation plan and evidence:
+- Migration / rollback:
+- Related records:

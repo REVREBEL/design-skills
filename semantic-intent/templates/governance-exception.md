@@ -1,0 +1,11 @@
+# Governance exception
+- Exception ID / status (proposed or approved):
+- Contract / policy and affected scope:
+- Requested deviation / rationale:
+- Alternatives considered:
+- Semantic impact and risk:
+- Compensating controls:
+- Evidence and test requirements:
+- Owner / authorized approver / approval reference:
+- Effective date / expiration / review trigger:
+- Rollback and restoration criteria:

@@ -1,0 +1,14 @@
+# Semantic contract
+- ID / version / owner:
+- Objective and authority:
+- Scope / non-goals:
+- Domain vocabulary and discriminator:
+- Input schema and normalization:
+- Invariants (ID, requirement, evidence):
+- Allowed transformations / prohibited overrides:
+- State transitions and error behavior:
+- Serialization / persistence / compatibility:
+- Security and authorization constraints:
+- Validation cases and acceptance criteria:
+- Evolution plan / approvals / rollback:
+- Unresolved assumptions:

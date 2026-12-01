@@ -1,0 +1,7 @@
+# Security and forensics
+
+## Workflow
+Use least privilege, filesystem access controls, parameter binding, identifier allowlists, trusted extension policy and secret redaction. SQLite has no built-in per-table user grants; enforce authorization at the application or provider boundary. Inspect tenant isolation, backup access and logs. For forensic work require authorized scope and consistent acquisition of main/WAL/SHM or documented snapshot; hash originals and work on copies, never checkpoint, VACUUM or repair evidence originals. Distinguish active committed rows from stale/deleted remnants. Inspect header, page types, freelist, WAL salts/checksums/commit boundaries with vetted tools; timestamps require verified epoch and units. Recovery may be incomplete or impossible. Record tool versions, evidence offsets, custody, confidence and alternative explanations. Report actionable recommendations and test recovery only on isolated copies. Read [forensics source](../../references/upstream/performing-sqlite-database-forensics/SOURCE.md), [workflows](../../references/upstream/performing-sqlite-database-forensics/references/workflows.md), [security examples](../../references/upstream/sqlite-database-expert/references/security-examples.md).
+
+## Deliverable
+Return exact scope, evidence, proposed or authorized changes, applicable tests, findings and actionable recommendations with acceptance criteria. Do not claim unsupported capabilities or untested behavior.

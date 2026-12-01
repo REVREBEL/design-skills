@@ -1,0 +1,6 @@
+interface:
+  display_name: Semantic Intent
+  short_description: Audit SQLite, investigate evidence, preserve intent
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
+  default_prompt: Use $semantic-intent to investigate the evidence and report findings with actionable recommendations and verification criteria.

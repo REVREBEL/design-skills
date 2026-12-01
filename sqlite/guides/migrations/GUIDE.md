@@ -1,0 +1,7 @@
+# Migrations
+
+## Workflow
+Inventory schema, triggers, views, FK dependencies, indexes, row counts, migration ledger and application compatibility. Identify supported ALTER TABLE operations at installed version. For complex changes use the official table-reconstruction procedure: on isolated copy, create new table, explicit mapped data copy, replace original, restore dependent objects and verify FK/integrity. Plan FK enforcement changes outside transactions where necessary; restore configuration and test. Preserve generated columns, partial indexes, constraints and row identity. Use a consistent backup and verify restore before production. Test old/new readers and writers, failure injection, data conversion, counts and business invariants. Never treat transaction rollback as the only recovery plan. D1 uses its own migration runner and provider restrictions. Generate migration, dry-run evidence, rollout and rollback/forward recovery instructions; execute only on authorized target. Read [migration patterns](../../references/upstream/sqlite-ops/references/migration-patterns.md), [D1 migrations](../../references/upstream/cloudflare-d1-database/references/migrations.md).
+
+## Deliverable
+Return exact scope, evidence, proposed or authorized changes, applicable tests, findings and actionable recommendations with acceptance criteria. Do not claim unsupported capabilities or untested behavior.

@@ -1,0 +1,6 @@
+interface:
+  display_name: SQLite Master
+  short_description: Design, inspect and operate SQLite databases
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
+  default_prompt: Use $sqlite to inspect or develop the SQLite database and report evidence-backed findings with actionable corrections.
