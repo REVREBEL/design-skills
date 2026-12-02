@@ -1,0 +1,7 @@
+interface:
+  display_name: Case Intelligence
+  short_description: Build source-linked chronology, case records, competing hypothe
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
+  default_prompt: Use $case-intelligence to analyze the supplied task with source-grounded
+    legal reasoning.

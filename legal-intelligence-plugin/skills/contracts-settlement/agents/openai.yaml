@@ -1,0 +1,7 @@
+interface:
+  display_name: Contracts & Settlement
+  short_description: Analyze agreements, releases, settlement offers, risks, negotia
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
+  default_prompt: Use $contracts-settlement to analyze the supplied task with source-grounded
+    legal reasoning.

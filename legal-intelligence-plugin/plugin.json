@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "legal-intelligence",
+  "version": "0.1.0",
+  "description": "Fourteen focused skills for legal research, reasoning, evidence, discovery, advocacy, verification and Illinois human rights proceedings.",
+  "author": {
+    "name": "REVREBEL"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Legal Intelligence",
+        "shortDescription": "Source-grounded legal research and litigation intelligence",
+        "longDescription": "Fourteen focused skills for legal research, reasoning, evidence, discovery, advocacy, verification and Illinois human rights proceedings.",
+        "developerName": "REVREBEL",
+        "category": "Education & Research",
+        "capabilities": [
+          "skills"
+        ],
+        "defaultPrompt": []
+      }
+    }
+  }
+}

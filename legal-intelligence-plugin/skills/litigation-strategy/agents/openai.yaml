@@ -1,0 +1,8 @@
+interface:
+  display_name: Litigation Strategy
+  short_description: Develop and stress-test claims, defenses, procedural options,
+    c
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
+  default_prompt: Use $litigation-strategy to analyze the supplied task with source-grounded
+    legal reasoning.

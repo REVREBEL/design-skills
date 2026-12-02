@@ -1,0 +1,7 @@
+interface:
+  display_name: Legal Verification
+  short_description: Verify legal citations, factual propositions, quotations, sourc
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
+  default_prompt: Use $legal-verification to analyze the supplied task with source-grounded
+    legal reasoning.

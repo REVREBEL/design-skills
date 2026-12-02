@@ -1,0 +1,7 @@
+interface:
+  display_name: Legal Procedure
+  short_description: Identify jurisdiction, procedural posture, governing rules, ord
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
+  default_prompt: Use $legal-procedure to analyze the supplied task with source-grounded
+    legal reasoning.
