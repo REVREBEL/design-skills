@@ -1,7 +1,0 @@
-interface:
-  display_name: Illinois Human Rights
-  short_description: Research Chicago and Illinois employment discrimination, retali
-  icon_small: ./assets/icon.svg
-  icon_large: ./assets/icon.svg
-  default_prompt: Use $illinois-human-rights to analyze the supplied task with source-grounded
-    legal reasoning.

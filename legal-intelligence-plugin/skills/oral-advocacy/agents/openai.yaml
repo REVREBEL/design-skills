@@ -1,7 +1,0 @@
-interface:
-  display_name: Oral Advocacy
-  short_description: Prepare for legal hearings, oral argument, questioning and adve
-  icon_small: ./assets/icon.svg
-  icon_large: ./assets/icon.svg
-  default_prompt: Use $oral-advocacy to analyze the supplied task with source-grounded
-    legal reasoning.

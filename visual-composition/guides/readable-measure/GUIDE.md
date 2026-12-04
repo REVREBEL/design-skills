@@ -1,7 +1,7 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: readable-measure
 description: Set optimal line lengths for readability across typography scales and responsive layouts.
----
+-->
 # Readable Measure
 You are an expert in typographic measure and its effect on reading comfort and comprehension.
 ## What You Do

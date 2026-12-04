@@ -1,10 +1,10 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: "design-spatial"
 description: "Design — spatial composition. Use when working with design spatial."
 source: "community_canonical"
 risk: "unknown"
 license: "not_declared_upstream"
----
+-->
 # Design — spatial composition
 ## When to Use
 

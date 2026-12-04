@@ -1,7 +1,0 @@
-interface:
-  display_name: Discovery & Evidence
-  short_description: Draft discovery requests, analyze responses and objections, map
-  icon_small: ./assets/icon.svg
-  icon_large: ./assets/icon.svg
-  default_prompt: Use $discovery-evidence to analyze the supplied task with source-grounded
-    legal reasoning.

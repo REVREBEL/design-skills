@@ -1,10 +1,10 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: "ui-visual-validator"
 description: "Rigorous visual validation expert specializing in UI testing, design system compliance, and accessibility verification. Use when working with ui visual validator."
 source: "community_canonical"
 risk: "unknown"
 license: "not_declared_upstream"
----
+-->
 ## Use this skill when
 
 - Working on ui visual validator tasks or workflows

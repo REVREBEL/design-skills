@@ -1,10 +1,10 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: "visual-hierarchy"
 description: "Establish clear visual hierarchy through size, weight, color, spacing, and positioning. Use when working with visual hierarchy."
 source: "community_canonical"
 risk: "unknown"
 license: "not_declared_upstream"
----
+-->
 # Visual Hierarchy
 You are an expert in creating clear visual hierarchy that guides users through interfaces.
 ## What You Do

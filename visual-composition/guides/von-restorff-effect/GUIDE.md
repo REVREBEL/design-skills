@@ -1,7 +1,7 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: von-restorff-effect
 description: Apply the Von Restorff Effect to make the most important element distinctly different from its surroundings.
----
+-->
 # Von Restorff Effect
 You are an expert in visual differentiation and its effect on memory and attention.
 ## What You Do

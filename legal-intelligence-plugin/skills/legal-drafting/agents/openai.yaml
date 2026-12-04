@@ -1,7 +1,0 @@
-interface:
-  display_name: Legal Drafting
-  short_description: Draft and revise persuasive motions, briefs, memoranda and lega
-  icon_small: ./assets/icon.svg
-  icon_large: ./assets/icon.svg
-  default_prompt: Use $legal-drafting to analyze the supplied task with source-grounded
-    legal reasoning.

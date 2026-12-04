@@ -1,8 +1,8 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: visual-composition
 description: Design visual layouts and compositions for web and print. Creates balanced designs with typography, color, and spacing principles applied consistently.
 license: Proprietary. LICENSE.txt has complete terms
----
+-->
 
 These are instructions for creating design philosophies - aesthetic movements that are then EXPRESSED VISUALLY. Output only .md files, .pdf files, and .png files.
 

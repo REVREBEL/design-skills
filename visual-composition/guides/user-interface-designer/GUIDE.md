@@ -1,8 +1,8 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: user-interface-designer
 description: Design user-centric interfaces for web applications. Creates wireframes, visual designs, and interactive prototypes with usability focus.
 license: Proprietary. LICENSE.txt has complete terms
----
+-->
 
 This skill guides creation of distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. Implement real working code with exceptional attention to aesthetic details and creative choices.
 

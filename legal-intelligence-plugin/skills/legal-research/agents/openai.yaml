@@ -1,7 +1,0 @@
-interface:
-  display_name: Legal Research
-  short_description: Research legal questions, frame issues, construct database-spec
-  icon_small: ./assets/icon.svg
-  icon_large: ./assets/icon.svg
-  default_prompt: Use $legal-research to analyze the supplied task with source-grounded
-    legal reasoning.

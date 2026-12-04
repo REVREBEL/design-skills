@@ -1,8 +1,8 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: layout-components
 description: Combined playbook for layout components.
 risk: safe
----
+-->
 
 # Layout Components
 

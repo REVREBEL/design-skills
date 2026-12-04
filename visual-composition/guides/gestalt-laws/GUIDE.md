@@ -1,8 +1,8 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: gestalt-laws
 description: Combined playbook for gestalt laws.
 risk: safe
----
+-->
 
 # Gestalt Laws
 

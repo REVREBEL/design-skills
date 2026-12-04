@@ -1,9 +1,9 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: visual-content
 description: When the user wants to plan, create, or repurpose visual content (images, infographics, social post images) across channels. Also use when the user mentions "content images," "social media images," "infographic," "visual content," "post image," "image specs," "visual repurposing," "content visuals," or "image for social post." For Pinterest, use pinterest-posts if separately available.
 metadata:
   version: 1.0.1
----
+-->
 
 # Content: Visual Content
 

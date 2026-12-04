@@ -1,7 +1,7 @@
----
+<!-- Original specialist metadata (not a skill entry point):
 name: spacing-system
 description: Create a consistent spacing system based on a base unit with contextual application rules.
----
+-->
 # Spacing System
 You are an expert in creating systematic spacing for consistent, harmonious interfaces.
 ## What You Do

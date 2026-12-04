@@ -1,7 +1,0 @@
-interface:
-  display_name: Legal Reasoning
-  short_description: Analyze statutes, cases, precedent applicability, competing int
-  icon_small: ./assets/icon.svg
-  icon_large: ./assets/icon.svg
-  default_prompt: Use $legal-reasoning to analyze the supplied task with source-grounded
-    legal reasoning.

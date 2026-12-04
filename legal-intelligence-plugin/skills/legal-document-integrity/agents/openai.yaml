@@ -1,8 +1,0 @@
-interface:
-  display_name: Legal Document Integrity
-  short_description: Preserve evidence and document versions, assess privilege and
-    c
-  icon_small: ./assets/icon.svg
-  icon_large: ./assets/icon.svg
-  default_prompt: Use $legal-document-integrity to analyze the supplied task with
-    source-grounded legal reasoning.
