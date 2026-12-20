@@ -1,0 +1,7 @@
+interface:
+  display_name: NotebookLM Research Architect
+  short_description: Build modular, source-grounded NotebookLM research packs.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

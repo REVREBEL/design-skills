@@ -7,6 +7,8 @@ license: "not_declared_upstream"
 ---
 # Webflow Cloud
 
+**Command-generation selection:** The consolidated source includes a substantially expanded [apps CLI playbook](references/apps-cli-playbook.md) covering the `webflow apps` namespace and its `cloud` aliases. Read it first for current CLI work. The remaining guide preserves the original `webflow cloud` workflow and examples for older tooling. Verify which commands and flags your installed CLI supports before executing.
+
 Initialize new projects from templates, build applications, and deploy to Webflow Cloud with comprehensive validation and deployment verification.
 
 ## Important Note

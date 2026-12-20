@@ -1,21 +1,12 @@
 ---
 name: webflow-master
-<<<<<<< HEAD
-description: Route Webflow tasks to the relevant guide for CMS and publishing, React Code Components, DevLink, Designer Extensions, or Webflow Cloud.
-=======
 description: Route Webflow workflows for CMS architecture, migration and content management, site operations and safe publishing, Designer and Figma implementation, Flowkit and IX3 interactions, accessibility and site audits, assets and links, React Code Components, CLI and DevLink, Designer Extensions, Webflow Cloud, MCP onboarding, and Webflow UI styling.
->>>>>>> 0ff0f54 (Commit)
 ---
 
 # Webflow Master
 
 Identify the workspace, site, environment, and surface that owns the change. Open the guide for the requested workflow. Verify version-sensitive commands and capabilities against the installed tooling and current Webflow documentation. Verify the result in the intended consumer or environment.
 
-<<<<<<< HEAD
-| Task | Guide |
-| --- | --- |
-| CMS, pages, assets, ecommerce, and publishing | [Webflow automation](guides/webflow-automation/GUIDE.md) |
-=======
 ## Routing rules
 
 Use the most specific guide first. Prefer CMS best practices for architecture, University guides for guided planning and migration, and collection setup or bulk updates for implementation. The collections playbook is supplementary. For general automation use the automation guide; for publishing load safe publish before going live. Use Cloud CLI for local-source projects and Cloud apps MCP for GitHub-source app management. Read the selected guide and its relevant supporting references, then load additional guides in workflow order.
@@ -64,7 +55,6 @@ Use the most specific guide first. Prefer CMS best practices for architecture, U
 
 | Task | Guide |
 | --- | --- |
->>>>>>> 0ff0f54 (Commit)
 | Overview of React Code Components and supporting references | [Code Components](guides/webflow-code-components/GUIDE.md) |
 | Initialize a local Code Components project | [Local setup](guides/webflow-code-component-local-dev-setup/GUIDE.md) |
 | Scaffold a component | [Scaffold](guides/webflow-code-component-component-scaffold/GUIDE.md) |
@@ -74,11 +64,6 @@ Use the most specific guide first. Prefer CMS best practices for architecture, U
 | Validate before sharing | [Pre-deployment check](guides/webflow-code-component-pre-deploy-check/GUIDE.md) |
 | Share a library and verify it in Designer | [Deployment](guides/webflow-code-component-deploy-guide/GUIDE.md) |
 | Debug a failed build, share, or import | [Troubleshooting](guides/webflow-code-component-troubleshoot-deploy/GUIDE.md) |
-<<<<<<< HEAD
-| Export Designer components to React | [DevLink export](guides/webflow-cli-devlink/GUIDE.md) |
-| Build tools that run in Designer | [Designer Extensions](guides/webflow-cli-designer-extension/GUIDE.md) |
-| Initialize, build, or deploy a Cloud app | [Webflow Cloud](guides/webflow-cli-cloud/GUIDE.md) |
-=======
 
 ## CLI, DevLink and Designer Extensions
 
@@ -105,7 +90,6 @@ Use the most specific guide first. Prefer CMS best practices for architecture, U
 
 | Task | Guide |
 | --- | --- |
->>>>>>> 0ff0f54 (Commit)
 | Design an interface inspired by Webflow's own UI | [Webflow UI style](guides/webflow-ui-skills/GUIDE.md) |
 
 Treat archive-specific connectors and command examples as references. Use the project's existing authentication and connected tooling where supported. For multi-step tasks, load the relevant guides in execution order.

@@ -41,7 +41,7 @@ shadcn/ui is a collection of beautifully designed, accessible, and customizable 
 
 ```text
 skills/shadcn-ui/
-├── SKILL.md              — Core instructions & workflow
+├── GUIDE.md              — Core instructions & workflow
 ├── README.md             — This file
 ├── examples/             — Example implementations
 │   ├── form-pattern.tsx       — Form with validation
@@ -241,8 +241,8 @@ Check your `tsconfig.json` includes path aliases:
 
 ## Contributing
 
-Contributions to improve this skill are welcome! See the root [CONTRIBUTING.md](../../CONTRIBUTING.md) for guidelines.
+Contributions to improve this skill are welcome! See the root CONTRIBUTING.md (not supplied in the source archive) for guidelines.
 
 ## License
 
-See [LICENSE](../../LICENSE) in the repository root.
+See LICENSE (not supplied in the source archive) in the repository root.

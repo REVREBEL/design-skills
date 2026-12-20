@@ -32,7 +32,7 @@ This skill enables systematic frontend development and migration with strict adh
 
 ```
 nextjs-shadcn-builder/
-├── SKILL.md                                    # Main skill instructions (5-phase workflow)
+├── GUIDE.md                                    # Main skill instructions (5-phase workflow)
 ├── README.md                                   # This file
 ├── scripts/                                    # Automation scripts
 │   ├── analyze-codebase.py                     # Analyze existing frontends
@@ -83,7 +83,7 @@ python ./scripts/generate-migration-report.py
 ```
 
 **Phase 3-5:**
-Follow the generated migration plan and SKILL.md instructions.
+Follow the generated migration plan and GUIDE.md instructions.
 
 ## Features
 

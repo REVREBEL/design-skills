@@ -238,7 +238,7 @@ When nothing is worth flagging, a single ✅ summary line is fine. Don't manufac
 
 ## Related References
 
-- **Main skill:** [../SKILL.md](../SKILL.md)
+- **Main skill:** [Main guide](../GUIDE.md)
 - **Theme styles (per-style patterns):** [theme-styles.md](theme-styles.md)
 - **Animation patterns:** [animation-patterns.md](animation-patterns.md)
 - **shadcn theming docs:** [ui.shadcn.com/docs/theming](https://ui.shadcn.com/docs/theming)

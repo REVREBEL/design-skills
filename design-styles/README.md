@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-# Design Styles
-
-Single-entry-point master skill for visual style guidance. Install the ZIP as a plugin: its root contains `skills/design-styles/SKILL.md`. The 14 original specialist guides are retained in `guides/`, each as `guide.md`, and are invoked internally by the master router.
-
-For new styles: add a guide in `guides/<style>/guide.md`, update the route table in `SKILL.md`, and keep the archive to exactly one `SKILL.md`.
-=======
 # Design Styles Master Skill
 
 Install the `design-styles/` folder as one skill using its outer `SKILL.md`. The ZIP contains a single skill entry point; `guides/*/GUIDE.md` are internal references.
@@ -22,4 +15,3 @@ The longer `minimalist-ui` guide retains the shorter `minimalist-skill` technica
 Original source license declarations and attribution, where present, are retained. No blanket collection license is asserted. Texture assets were supplied by the user; their redistribution license was not independently established.
 
 The archive is intended for selective loading. Read the master router first, then the relevant guide or shared reference. Copy assets into target projects and adapt framework-specific paths as described in the Retro Design guide.
->>>>>>> 0ff0f54 (Commit)

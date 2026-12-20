@@ -1,0 +1,7 @@
+interface:
+  display_name: Webflow Master
+  short_description: Route Webflow CMS, Designer, CLI, and Cloud workflows.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true
