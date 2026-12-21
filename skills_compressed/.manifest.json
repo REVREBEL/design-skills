@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "skills": {
+    "brand": {
+      "sourceHash": "72916d0d4659279736fd949dd74a41df9e4567480b19f5a2a31dd509a5c29d4e"
+    },
+    "cloudflare": {
+      "sourceHash": "81bbe88b94738ebcbf298a97a7a98e0fa2681102042f38f196cc31ed7ccf75ae"
+    },
+    "cloudflare-d1-database": {
+      "sourceHash": "dd969cb1c14ed5cfae4d5f1945110078082735d4f42ef2c05139b1ab6a32ee56"
+    },
+    "competitive-landscape": {
+      "sourceHash": "13564247210c682a01a7339268398ab32323da720b623694aa3d06c127711492"
+    },
+    "components": {
+      "sourceHash": "8064b9b93ca542ba779aa55c108862bd7d5a8cb900f328129a320ddb557894fb"
+    },
+    "databases": {
+      "sourceHash": "cb7d9ddb974d5051708fad8c5952861e6f494ec8887f893919b66be1d3df5ff1"
+    },
+    "design": {
+      "sourceHash": "5173105318c58de0c492b0830a47d9996333fd9dfe2f7616190a2e3f765f889d"
+    },
+    "design-styles": {
+      "sourceHash": "c228fc62c7198ab03a956fa70727e7e7ebf04b46ae02e8b0b02f976dc67dd0db"
+    },
+    "design-system": {
+      "sourceHash": "b92217ec236acd605fd4560367fae84044ba5dce15af198cdc63e7e755316cd4"
+    },
+    "editorial-hospitality-experience": {
+      "sourceHash": "85522ab83f30cc5ea4ec9ef3e1bfe2d78915839684c5198daac3f10e511bf0d8"
+    },
+    "find-skills": {
+      "sourceHash": "b146008599c31057cef1c145774cea5d5afb30e8f43fa802e47a4b461419aaaf"
+    },
+    "fumadocs": {
+      "sourceHash": "bc1925e14738d8f9baa64e2f563d1dabbdfa1b1c8b0aa9c194b2998bf06227d9"
+    },
+    "github-operations": {
+      "sourceHash": "24b6cf51c3505cd9d4a96f0c3503e0804259492e1e8b2cc4836e35af72539f9a"
+    },
+    "hospitality-dashboard-craft": {
+      "sourceHash": "b6688d08f721485fddfe0057fd91b87db009ffe3770b75e7ebd100572182a2c0"
+    },
+    "humanise": {
+      "sourceHash": "761320c9c285b659996dff853f1caefe89d1567b06de906d151e70b4b84aadc3"
+    },
+    "layered-design": {
+      "sourceHash": "66a0a51d5cdeda2e343ffe3e1c17bfd537b972d6d1d4d9e1bc0c7bb475086719"
+    },
+    "legal-intelligence-plugin": {
+      "sourceHash": "4b436dbf3c2351c7c0068c9188dbfa18cdb398ef3c84f46d8125942077aea016"
+    },
+    "linear-issues-workflow": {
+      "sourceHash": "0977b5b5f6688603d6b2a8794df186548e70381a7e7311ac34ba33e11d59f536"
+    },
+    "nextjs": {
+      "sourceHash": "a3b58d229ff6e9ef8a31ca65e6ad8298a994167941f84b9d4186963c88d87374"
+    },
+    "notebooklm-research-architect": {
+      "sourceHash": "88671ffa90b1491ca19dcd4cbc08b7079596cb671c00db98b325d1ee655142de"
+    },
+    "openchamber": {
+      "sourceHash": "be653fcc50979927f070c40aba723ae5c51c5cfbc186f61c8ca4cdc5236c3625"
+    },
+    "opencode-v2": {
+      "sourceHash": "0b3998e08dc264b4c5904b04c5544ac88122d041ff7720d020c3785d1ee485c7"
+    },
+    "pr-review": {
+      "sourceHash": "de7f2ed48284e7b4a7fec2a80fe2f1bdf910ff15e16fa7a404dcc202de997ec0"
+    },
+    "python": {
+      "sourceHash": "7691ce885a8246eae7752edcd629f36c5d974ea15d1ab38738b860b3f23c5107"
+    },
+    "react": {
+      "sourceHash": "ea8e9f8248b4417c8e724857cf3f6153f27f537cdf3c02e51eaf8306a4ebc73e"
+    },
+    "semantic-intent": {
+      "sourceHash": "b32567bddd27be658ecf1085972fbe03f586af0ecb501e8ba48e377ea42a2d68"
+    },
+    "shadcn": {
+      "sourceHash": "843295b87c4cc4f7445f815f14ea2a990bb56f3629eaee5b86263a4d2c47f599"
+    },
+    "skills-create-manage-update": {
+      "sourceHash": "48f352f45e28dcc87d26f336378d2b034f627796fadb8859f4b40961bc7a7b43"
+    },
+    "sqlite": {
+      "sourceHash": "bf3b324a1d3d8b1d5085b3e805bc499865a94b2e58df370f02725f77e2b26412"
+    },
+    "system-architecture": {
+      "sourceHash": "6fa83bbec44df41ca3f17de8e3d7aaa71db2f87fb0da304a4df354b4ab82bac6"
+    },
+    "tailwind": {
+      "sourceHash": "5fd12076d711734962913e4d6b33df6c2f7d4ee9e9c1486e07673bb8b9c95011"
+    },
+    "typescript": {
+      "sourceHash": "ce03d963f35d1308f51fe2790a93dd22a9bbfc7cab0940eb86f5425f78351201"
+    },
+    "ui-ux": {
+      "sourceHash": "b0f0ff492b68527d3e546daf004b4301dbad807da7a7ff38b4de9182fff6cb81"
+    },
+    "visual-composition": {
+      "sourceHash": "4fa5c265894551f50b8fb461a871cd646ea817739c9dc08aa8de07809fde6e25"
+    },
+    "webflow": {
+      "sourceHash": "2e549f51c81153100aff669a84271bb92a99181087c3692ac899364151f7cd7c"
+    },
+    "cloudflare-extended-plugin": {
+      "sourceHash": "0291b64f934f408b1bcd73ab27e5e6deca6c54e571f6b902ce9b70795f4d275f"
+    }
+  }
+}

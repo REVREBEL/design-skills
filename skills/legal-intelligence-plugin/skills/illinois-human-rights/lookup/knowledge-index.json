@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "name": "Code-of-Civil-Procedure.md",
+      "path": "references/Code-of-Civil-Procedure.md"
+    },
+    {
+      "name": "IHRC_ALS_Standing_Order_2025-08-01.md",
+      "path": "references/IHRC_ALS_Standing_Order_2025-08-01.md"
+    },
+    {
+      "name": "IHRC_Part_5300_Procedural_Rules.md",
+      "path": "references/IHRC_Part_5300_Procedural_Rules.md"
+    },
+    {
+      "name": "Illinois_Administrative_Code.md",
+      "path": "references/Illinois_Administrative_Code.md"
+    },
+    {
+      "name": "Illinois_Administrative_Review_Law_735_ILCS_5_Art_III.md",
+      "path": "references/Illinois_Administrative_Review_Law_735_ILCS_5_Art_III.md"
+    },
+    {
+      "name": "Illinois_Human_Rights_Act.md",
+      "path": "references/Illinois_Human_Rights_Act.md"
+    },
+    {
+      "name": "Relevant_Illinois_Civil_Practice_Provisions.md",
+      "path": "references/Relevant_Illinois_Civil_Practice_Provisions.md"
+    },
+    {
+      "name": "_Knowledge-Index.md",
+      "path": "lookup/_Knowledge-Index.md",
+      "role": "Human-readable inventory of packaged references"
+    },
+    {
+      "name": "Master Keyword and Topical Search Index for Illinois Administrative Litigation.md",
+      "path": "lookup/Master Keyword and Topical Search Index for Illinois Administrative Litigation.md",
+      "role": "Search by issue, keyword, procedural stage, or citation"
+    },
+    {
+      "name": "Structural and Architectural Index of Master Legal Authorities.md",
+      "path": "lookup/Structural and Architectural Index of Master Legal Authorities.md",
+      "role": "Locate provisions by authority, article, part, or order section"
+    },
+    {
+      "name": "Briefing Document_llinois Human Rights Act Associated Legal Proceedings.md",
+      "path": "references/Briefing Document_llinois Human Rights Act Associated Legal Proceedings.md",
+      "role": "Secondary briefing on the IHRA and associated proceedings"
+    },
+    {
+      "name": "Proctor v. Safeway.md",
+      "path": "references/Proctor v. Safeway.md",
+      "role": "Secondary case summary on discrete interrogatory subparts"
+    }
+  ],
+  "guidelines": "Resolve paths relative to the directory containing SKILL.md. Use the topical and structural indexes to locate relevant provisions and the summaries for orientation. Open and verify the underlying authority before relying on it. If an indexed source is missing, unreadable, incomplete, or outdated, continue normal file discovery and consult current authoritative sources."
+}
