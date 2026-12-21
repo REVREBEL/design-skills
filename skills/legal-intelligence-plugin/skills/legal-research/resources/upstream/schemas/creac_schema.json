@@ -1,0 +1,100 @@
+{
+  "title": "CREACSectionSchema",
+  "type": "object",
+  "required": [
+    "issue_subheading",
+    "conclusion_upfront",
+    "rule_funnel",
+    "rule_explanation",
+    "factual_application",
+    "restated_conclusion",
+    "party_alignment"
+  ],
+  "properties": {
+    "issue_subheading": {
+      "type": "string"
+    },
+    "conclusion_upfront": {
+      "type": "string"
+    },
+    "rule_funnel": {
+      "type": "object",
+      "properties": {
+        "statutory_baseline": {
+          "type": "string"
+        },
+        "administrative_rule": {
+          "type": "string"
+        },
+        "appellate_standards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rule_explanation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "case_citation": {
+            "type": "string"
+          },
+          "verbatim_judicial_quote": {
+            "type": "string"
+          },
+          "pinpoint_page": {
+            "type": "string"
+          },
+          "court_holding": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "factual_application": {
+      "type": "object",
+      "properties": {
+        "analogies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "distinctions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reused_terms_of_art": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "restated_conclusion": {
+      "type": "string"
+    },
+    "party_alignment": {
+      "type": "string",
+      "enum": [
+        "neutral_memorandum",
+        "plaintiff_complainant",
+        "defendant_respondent",
+        "amicus_curiae"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "const": "user_supplied_unverified"
+    },
+    "review_required": {
+      "type": "boolean"
+    }
+  }
+}

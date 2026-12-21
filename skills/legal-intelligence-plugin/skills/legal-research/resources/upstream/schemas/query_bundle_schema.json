@@ -1,0 +1,28 @@
+{
+  "title": "QueryBundleSchema",
+  "type": "object",
+  "required": [
+    "legal_issue",
+    "target_jurisdiction",
+    "queries"
+  ],
+  "properties": {
+    "legal_issue": {
+      "type": "string"
+    },
+    "target_jurisdiction": {
+      "type": "string"
+    },
+    "queries": {
+      "type": "object",
+      "properties": {
+        "westlaw": { "type": "string" },
+        "lexis": { "type": "string" },
+        "vlex_fastcase": { "type": "string" },
+        "courtlistener": { "type": "string" },
+        "google_scholar": { "type": "string" },
+        "ihrc_decisions": { "type": "string" }
+      }
+    }
+  }
+}
