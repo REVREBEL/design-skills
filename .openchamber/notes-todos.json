@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "notes": [],
+  "todos": [
+    {
+      "id": "39a5ffc2-bfce-4e14-bb26-08c4a0f751c2",
+      "text": "Build scripts/sync-skills.mjs — discovery, extract-missing, hashTree, buildZip, repomix markdown, manifest, --dry-run/--skill flags (plan §1)",
+      "completed": false,
+      "createdAt": 1797828039376
+    },
+    {
+      "id": "83baae2e-394c-409a-98f9-1475599f1ac2",
+      "text": "Add .github/workflows/sync-skills.yml — push paths filter, bot actor guard, run script, commit diff (plan §2) — depends on 1",
+      "completed": false,
+      "createdAt": 1797828043941
+    },
+    {
+      "id": "ab845de4-c0d2-484c-abec-1b104856239f",
+      "text": "One-time backfill off origin/main + verification gates incl. idempotent re-run (plan §3) — depends on 1",
+      "completed": false,
+      "createdAt": 1797828047879
+    },
+    {
+      "id": "b3cfabd7-16c1-4849-9393-c877652e6fa8",
+      "text": "Manual cleanup — delete duplicate nested skills/skills/ copy (plan §4) — depends on 3",
+      "completed": false,
+      "createdAt": 1797828053496
+    }
+  ]
+}
