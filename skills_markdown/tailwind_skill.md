@@ -1,4 +1,4 @@
-This file is a merged representation of a subset of the codebase, containing specifically included files and files not matching ignore patterns, combined into a single document by Repomix.
+This file is a merged representation of a subset of the codebase, containing files not matching ignore patterns, combined into a single document by Repomix.
 The content has been processed where comments have been removed, line numbers have been added, content has been formatted for parsing in markdown style.
 
 # File Summary
@@ -29,7 +29,6 @@ The content is organized as follows:
 ## Notes
 - Some files may have been excluded based on .gitignore rules and Repomix's configuration
 - Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
-- Only files matching these patterns are included: tailwind/**/*
 - Files matching these patterns are excluded: *.test.ts, docs/**
 - Files matching patterns in .gitignore are excluded
 - Files matching default ignore patterns are excluded
@@ -40,58 +39,58 @@ The content is organized as follows:
 
 # Directory Structure
 ````
-tailwind/
-  agents/
-    openai.yaml
-  assets/
-    icon.svg
-    theme.css
-  guides/
-    tailwind-advanced-layouts/
-      GUIDE.md
-    tailwind-design-system/
-      resources/
-        implementation-playbook.md
-      GUIDE.md
-    tailwind-patterns/
-      GUIDE.md
-    tailwind-theme-builder/
-      assets/
-        components.json
-        index.css
-        theme-provider.tsx
-        tsconfig.app.json
-        utils.ts
-        vite.config.ts
-      references/
-        migration-guide.md
-      GUIDE.md
-    tailwind-v4-docs/
-      references/
-        docs-source.txt
-        engineering-playbook.md
-        gotchas.md
-      scripts/
-        sync_tailwind_docs.py
-      GUIDE.md
-    tailwind-v4-expert/
-      references/
-        1-migration.md
-        2-design-system.md
-        3-layout-and-containers.md
-        4-custom-utilities.md
-      GUIDE.md
-  references/
-    build-and-migration.md
-    themes-and-tokens.md
-    utilities-and-layout.md
-  README.md
-  SKILL.md
+agents/
+  openai.yaml
+assets/
+  color-token-inspector.html
+  icon.svg
+  theme.css
+guides/
+  tailwind-advanced-layouts/
+    GUIDE.md
+  tailwind-design-system/
+    resources/
+      implementation-playbook.md
+    GUIDE.md
+  tailwind-patterns/
+    GUIDE.md
+  tailwind-theme-builder/
+    assets/
+      components.json
+      index.css
+      theme-provider.tsx
+      tsconfig.app.json
+      utils.ts
+      vite.config.ts
+    references/
+      migration-guide.md
+    GUIDE.md
+  tailwind-v4-docs/
+    references/
+      docs-source.txt
+      engineering-playbook.md
+      gotchas.md
+    scripts/
+      sync_tailwind_docs.py
+    GUIDE.md
+  tailwind-v4-expert/
+    references/
+      1-migration.md
+      2-design-system.md
+      3-layout-and-containers.md
+      4-custom-utilities.md
+    GUIDE.md
+references/
+  build-and-migration.md
+  themes-and-tokens.md
+  utilities-and-layout.md
+README.md
+SKILL.md
 ````
 
 # Files
 
-## File: tailwind/agents/openai.yaml
+## File: agents/openai.yaml
 ````yaml
  1: interface:
  2:   display_name: Tailwind
@@ -109,7 +108,2220 @@ tailwind/
 14:   allow_implicit_invocation: true
 ````
 
-## File: tailwind/assets/icon.svg
+## File: assets/color-token-inspector.html
+````html
+   1: <!DOCTYPE html>
+   2: <html lang="en">
+   3: <head>
+   4:   <meta charset="UTF-8" />
+   5:   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   6:   <title>CSS Color & Variable Map Inspector</title>
+   7:   <script src="https://cdn.tailwindcss.com"></script>
+   8:   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   9:   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  10:   <link
+  11:     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+  12:     rel="stylesheet"
+  13:   />
+  14:   <script>
+  15:     tailwind.config = {
+  16:       theme: {
+  17:         extend: {
+  18:           fontFamily: {
+  19:             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+  20:             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+  21:           },
+  22:         },
+  23:       },
+  24:     };
+  25:   </script>
+  26:   <style>
+  27:     html {
+  28:       scroll-behavior: smooth;
+  29:     }
+  30: 
+  31:     /* Checkerboard pattern for visualizing transparent & color-mix alpha swatches */
+  32:     .swatch-checker {
+  33:       background-image:
+  34:         linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+  35:         linear-gradient(-45deg, #e4e4e7 25%, transparent 25%),
+  36:         linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+  37:         linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+  38:       background-size: 12px 12px;
+  39:       background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  40:       background-color: #ffffff;
+  41:     }
+  42: 
+  43:     /* Hidden sandbox where live CSS variables are injected for native browser resolution */
+  44:     #css-probe-sandbox {
+  45:       position: fixed;
+  46:       top: -9999px;
+  47:       left: -9999px;
+  48:       width: 1px;
+  49:       height: 1px;
+  50:       overflow: hidden;
+  51:       pointer-events: none;
+  52:       visibility: hidden;
+  53:     }
+  54:   </style>
+  55: </head>
+  56: <body class="bg-zinc-50 text-zinc-900 font-sans antialiased min-h-screen">
+  57: 
+  58:   <style id="injected-token-styles"></style>
+  59:   <div id="css-probe-sandbox" aria-hidden="true"></div>
+  60: 
+  61: 
+  62:   <div
+  63:     id="toast"
+  64:     role="status"
+  65:     aria-live="polite"
+  66:     class="fixed bottom-20 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-zinc-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-zinc-700 flex items-center gap-2 max-w-sm"
+  67:   >
+  68:     <span id="toast-icon" class="shrink-0 flex items-center justify-center text-white"></span>
+  69:     <span id="toast-message">Copied to clipboard</span>
+  70:   </div>
+  71: 
+  72: 
+  73:   <button
+  74:     id="btn-scroll-top"
+  75:     type="button"
+  76:     aria-label="Scroll to top"
+  77:     title="Back to top"
+  78:     class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-white border border-zinc-700 shadow-lg flex items-center justify-center transition-all duration-200 opacity-0 translate-y-2 pointer-events-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:ring-offset-2"
+  79:   >
+  80:     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  81:       <path d="m18 15-6-6-6 6"></path>
+  82:     </svg>
+  83:   </button>
+  84: 
+  85: 
+  86:   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-zinc-200">
+  87:     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+  88:       <div class="min-w-0">
+  89:         <div class="flex items-center gap-2.5">
+  90:           <div class="w-8 h-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center shrink-0">
+  91:             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  92:               <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+  93:               <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+  94:               <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+  95:               <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+  96:               <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+  97:             </svg>
+  98:           </div>
+  99:           <div>
+ 100:             <h1 class="text-lg font-semibold tracking-tight text-zinc-900 leading-tight">
+ 101:               CSS Token &amp; Color Variable Inspector
+ 102:             </h1>
+ 103:             <p class="text-xs text-zinc-500">
+ 104:               Live browser-computed OKLCH &amp; <code class="font-mono text-zinc-700">color-mix()</code> resolution across 3 CSS layers
+ 105:             </p>
+ 106:           </div>
+ 107:         </div>
+ 108:       </div>
+ 109: 
+ 110: 
+ 111:       <nav aria-label="File sections" class="flex flex-wrap items-center gap-1.5">
+ 112:         <a
+ 113:           href="#section-master"
+ 114:           class="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200/80 transition-colors flex items-center gap-1.5"
+ 115:         >
+ 116:           <svg class="w-3.5 h-3.5 text-zinc-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ 117:             <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+ 118:             <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+ 119:             <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+ 120:             <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+ 121:           </svg>
+ 122:           <span>1. Master</span>
+ 123:           <span id="nav-count-master" class="font-mono text-[11px] text-zinc-500 tabular-nums">0</span>
+ 124:         </a>
+ 125:         <a
+ 126:           href="#section-theme"
+ 127:           class="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200/80 transition-colors flex items-center gap-1.5"
+ 128:         >
+ 129:           <svg class="w-3.5 h-3.5 text-zinc-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ 130:             <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path>
+ 131:             <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path>
+ 132:             <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path>
+ 133:           </svg>
+ 134:           <span>2. Theme</span>
+ 135:           <span id="nav-count-theme" class="font-mono text-[11px] text-zinc-500 tabular-nums">0</span>
+ 136:         </a>
+ 137:         <a
+ 138:           href="#section-utilities"
+ 139:           class="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200/80 transition-colors flex items-center gap-1.5"
+ 140:         >
+ 141:           <svg class="w-3.5 h-3.5 text-zinc-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ 142:             <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+ 143:             <path d="m3.3 7 8.7 5 8.7-5"></path>
+ 144:             <path d="M12 22V12"></path>
+ 145:           </svg>
+ 146:           <span>3. Components</span>
+ 147:           <span id="nav-count-utilities" class="font-mono text-[11px] text-zinc-500 tabular-nums">0</span>
+ 148:         </a>
+ 149:       </nav>
+ 150:     </div>
+ 151:   </header>
+ 152: 
+ 153:   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+ 154: 
+ 155:     <section class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-xs space-y-4">
+ 156:       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+ 157:         <div>
+ 158:           <h2 class="text-sm font-semibold text-zinc-900">CSS Source Files</h2>
+ 159:           <p class="text-xs text-zinc-500 mt-0.5">
+ 160:             Enter relative/URL paths (when running on a local dev server) or browse local <code class="font-mono">.css</code> files directly.
+ 161:           </p>
+ 162:         </div>
+ 163:         <div class="flex flex-wrap items-center gap-2">
+ 164:           <button
+ 165:             id="btn-load-demo"
+ 166:             type="button"
+ 167:             class="px-3.5 py-2 text-xs font-medium rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
+ 168:           >
+ 169:             Load Attached Demo
+ 170:           </button>
+ 171:           <button
+ 172:             id="btn-load-paths"
+ 173:             type="button"
+ 174:             class="px-4 py-2 text-xs font-semibold rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
+ 175:           >
+ 176:             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ 177:               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+ 178:               <path d="M3 3v5h5"></path>
+ 179:               <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+ 180:               <path d="M16 16h5v5"></path>
+ 181:             </svg>
+ 182:             Load &amp; Map from Paths
+ 183:           </button>
+ 184:         </div>
+ 185:       </div>
+ 186: 
+ 187: 
+ 188:       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+ 189: 
+ 190:         <div class="border border-zinc-200 rounded-xl p-3.5 bg-zinc-50/60 space-y-2">
+ 191:           <div class="flex items-center justify-between gap-2">
+ 192:             <label for="path-master" class="text-xs font-semibold text-zinc-900 flex items-center gap-1.5">
+ 193:               <svg class="w-3.5 h-3.5 text-zinc-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ 194:                 <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+ 195:                 <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+ 196:                 <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+ 197:                 <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+ 198:               </svg>
+ 199:               1. Master Color File
+ 200:             </label>
+ 201:             <span id="status-master" class="text-[11px] font-mono text-zinc-500 inline-flex items-center gap-1">Demo loaded</span>
+ 202:           </div>
+ 203:           <div class="flex items-center gap-1.5">
+ 204:             <input
+ 205:               id="path-master"
+ 206:               type="text"
+ 207:               value="./src/styles/colors.css"
+ 208:               placeholder="./colors.css"
+ 209:               class="flex-1 min-w-0 bg-white border border-zinc-300 rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-500"
+ 210:             />
+ 211:             <label
+ 212:               class="shrink-0 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-700 cursor-pointer transition-colors"
+ 213:               title="Pick local CSS file"
+ 214:             >
+ 215:               Browse
+ 216:               <input id="file-master" type="file" accept=".css,text/css" class="hidden" />
+ 217:             </label>
+ 218:           </div>
+ 219:         </div>
+ 220: 
+ 221: 
+ 222:         <div class="border border-zinc-200 rounded-xl p-3.5 bg-zinc-50/60 space-y-2">
+ 223:           <div class="flex items-center justify-between gap-2">
+ 224:             <label for="path-theme" class="text-xs font-semibold text-zinc-900 flex items-center gap-1.5">
+ 225:               <svg class="w-3.5 h-3.5 text-zinc-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ 226:                 <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path>
+ 227:                 <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path>
+ 228:                 <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path>
+ 229:               </svg>
+ 230:               2. Theme File (index.css)
+ 231:             </label>
+ 232:             <span id="status-theme" class="text-[11px] font-mono text-zinc-500 inline-flex items-center gap-1">Demo loaded</span>
+ 233:           </div>
+ 234:           <div class="flex items-center gap-1.5">
+ 235:             <input
+ 236:               id="path-theme"
+ 237:               type="text"
+ 238:               value="./src/styles/index.css"
+ 239:               placeholder="./index.css"
+ 240:               class="flex-1 min-w-0 bg-white border border-zinc-300 rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-500"
+ 241:             />
+ 242:             <label
+ 243:               class="shrink-0 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-700 cursor-pointer transition-colors"
+ 244:               title="Pick local CSS file"
+ 245:             >
+ 246:               Browse
+ 247:               <input id="file-theme" type="file" accept=".css,text/css" class="hidden" />
+ 248:             </label>
+ 249:           </div>
+ 250:         </div>
+ 251: 
+ 252: 
+ 253:         <div class="border border-zinc-200 rounded-xl p-3.5 bg-zinc-50/60 space-y-2">
+ 254:           <div class="flex items-center justify-between gap-2">
+ 255:             <label for="path-utilities" class="text-xs font-semibold text-zinc-900 flex items-center gap-1.5">
+ 256:               <svg class="w-3.5 h-3.5 text-zinc-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ 257:                 <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+ 258:                 <path d="m3.3 7 8.7 5 8.7-5"></path>
+ 259:                 <path d="M12 22V12"></path>
+ 260:               </svg>
+ 261:               3. Component File (utilities.css)
+ 262:             </label>
+ 263:             <span id="status-utilities" class="text-[11px] font-mono text-zinc-500 inline-flex items-center gap-1">Demo loaded</span>
+ 264:           </div>
+ 265:           <div class="flex items-center gap-1.5">
+ 266:             <input
+ 267:               id="path-utilities"
+ 268:               type="text"
+ 269:               value="./src/styles/utilities.css"
+ 270:               placeholder="./utilities.css"
+ 271:               class="flex-1 min-w-0 bg-white border border-zinc-300 rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-500"
+ 272:             />
+ 273:             <label
+ 274:               class="shrink-0 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-700 cursor-pointer transition-colors"
+ 275:               title="Pick local CSS file"
+ 276:             >
+ 277:               Browse
+ 278:               <input id="file-utilities" type="file" accept=".css,text/css" class="hidden" />
+ 279:             </label>
+ 280:           </div>
+ 281:         </div>
+ 282:       </div>
+ 283: 
+ 284: 
+ 285:       <div
+ 286:         id="loader-banner"
+ 287:         class="hidden rounded-xl border border-dashed border-zinc-400 bg-zinc-100 px-3.5 py-3 text-xs text-zinc-800"
+ 288:       ></div>
+ 289:     </section>
+ 290: 
+ 291: 
+ 292:     <section class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs">
+ 293:       <div class="flex-1 relative">
+ 294:         <svg
+ 295:           class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+ 296:           viewBox="0 0 24 24"
+ 297:           fill="none"
+ 298:           stroke="currentColor"
+ 299:           stroke-width="2"
+ 300:         >
+ 301:           <circle cx="11" cy="11" r="8"></circle>
+ 302:           <path d="m21 21-4.3-4.3"></path>
+ 303:         </svg>
+ 304:         <input
+ 305:           id="search-input"
+ 306:           type="search"
+ 307:           placeholder="Filter by variable name, scope, raw value, or hex (e.g. --copper, primary, offer-theme)..."
+ 308:           class="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-9 pr-3 py-2 text-xs text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 focus:bg-white"
+ 309:         />
+ 310:       </div>
+ 311: 
+ 312:       <div class="flex flex-wrap items-center gap-2">
+ 313:         <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-700 cursor-pointer select-none">
+ 314:           <input id="toggle-theme-aliases" type="checkbox" checked class="rounded border-zinc-300 accent-zinc-900" />
+ 315:           <span>Show <code class="font-mono">@theme</code> aliases</span>
+ 316:         </label>
+ 317: 
+ 318:         <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-700 cursor-pointer select-none">
+ 319:           <input id="toggle-unresolved-only" type="checkbox" class="rounded border-zinc-300 accent-zinc-900" />
+ 320:           <svg class="w-3.5 h-3.5 text-zinc-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ 321:             <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+ 322:             <path d="M12 9v4"></path>
+ 323:             <path d="M12 17h.01"></path>
+ 324:           </svg>
+ 325:           <span>Unresolved only</span>
+ 326:           <span id="unresolved-badge" class="font-mono text-[11px] px-1.5 py-0.5 rounded-md bg-zinc-900 text-white hidden tabular-nums">0</span>
+ 327:         </label>
+ 328: 
+ 329:         <div class="inline-flex rounded-xl border border-zinc-200 bg-zinc-50 p-0.5" role="group" aria-label="View mode">
+ 330:           <button
+ 331:             id="view-grid"
+ 332:             type="button"
+ 333:             class="px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-900 shadow-xs cursor-pointer"
+ 334:           >
+ 335:             Swatches
+ 336:           </button>
+ 337:           <button
+ 338:             id="view-table"
+ 339:             type="button"
+ 340:             class="px-3 py-1.5 text-xs font-medium rounded-lg text-zinc-600 hover:text-zinc-900 cursor-pointer"
+ 341:           >
+ 342:             Variable Map
+ 343:           </button>
+ 344:         </div>
+ 345:       </div>
+ 346:     </section>
+ 347: 
+ 348: 
+ 349:     <div id="sections-container" class="space-y-10 pb-16">
+ 350: 
+ 351:     </div>
+ 352:   </main>
+ 353: 
+ 354: 
+ 355:   <div
+ 356:     id="detail-modal"
+ 357:     class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-zinc-950/40 backdrop-blur-[2px]"
+ 358:     role="dialog"
+ 359:     aria-modal="true"
+ 360:     aria-labelledby="modal-token-name"
+ 361:   >
+ 362:     <div class="bg-white border border-zinc-200 rounded-2xl shadow-xl max-w-lg w-full overflow-hidden">
+ 363:       <div id="modal-swatch-banner" class="h-28 w-full swatch-checker relative border-b border-zinc-200">
+ 364:         <div id="modal-swatch-fill" class="absolute inset-0"></div>
+ 365:         <button
+ 366:           id="modal-close"
+ 367:           type="button"
+ 368:           aria-label="Close token details"
+ 369:           class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-white/90 hover:bg-white text-zinc-800 shadow-sm flex items-center justify-center cursor-pointer"
+ 370:         >
+ 371:           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ 372:             <path d="M18 6 6 18"></path>
+ 373:             <path d="m6 6 12 12"></path>
+ 374:           </svg>
+ 375:         </button>
+ 376:       </div>
+ 377:       <div class="p-5 space-y-4">
+ 378:         <div class="flex items-start justify-between gap-3">
+ 379:           <div class="min-w-0">
+ 380:             <p id="modal-scope-label" class="text-[11px] font-mono text-zinc-500 truncate"></p>
+ 381:             <h3 id="modal-token-name" class="text-base font-mono font-semibold text-zinc-900 break-all mt-0.5"></h3>
+ 382:           </div>
+ 383:           <button
+ 384:             id="modal-copy-var"
+ 385:             type="button"
+ 386:             class="shrink-0 px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white cursor-pointer"
+ 387:           >
+ 388:             Copy var()
+ 389:           </button>
+ 390:         </div>
+ 391: 
+ 392:         <div class="grid grid-cols-2 gap-3 text-xs">
+ 393:           <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3">
+ 394:             <div class="text-[11px] text-zinc-500 mb-1">Computed Hex</div>
+ 395:             <div id="modal-hex" class="font-mono font-semibold text-zinc-900"></div>
+ 396:           </div>
+ 397:           <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3">
+ 398:             <div class="text-[11px] text-zinc-500 mb-1">Computed CSS</div>
+ 399:             <div id="modal-rgb" class="font-mono text-zinc-800 break-all"></div>
+ 400:           </div>
+ 401:         </div>
+ 402: 
+ 403:         <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3 text-xs space-y-1.5">
+ 404:           <div class="text-[11px] font-medium text-zinc-500">Declared Raw Value</div>
+ 405:           <code id="modal-raw" class="block font-mono text-zinc-800 break-all"></code>
+ 406:         </div>
+ 407: 
+ 408:         <div class="space-y-2">
+ 409:           <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+ 410:             Variable Resolution Chain
+ 411:           </div>
+ 412:           <div id="modal-chain" class="space-y-1.5 text-xs font-mono"></div>
+ 413:         </div>
+ 414:       </div>
+ 415:     </div>
+ 416:   </div>
+ 417: 
+ 418: 
+ 419: 
+ 420: 
+ 421: 
+ 422:   <script id="demo-master-css" type="text/plain">
+ 423: /* ============================================================================
+ 424:    1. FOUNDATION PALETTE
+ 425:    Raw brand shades belong here. Numeric shades map one-to-one into Tailwind.
+ 426:    ========================================================================= */
+ 427: 
+ 428: :root {
+ 429:   /* Mist */
+ 430:   --mist: var(--mist-500);
+ 431:   --mist-500: oklch(96.115% 0.00011 271.152);
+ 432: 
+ 433:   /* Ash */
+ 434:   --ash: var(--ash-500);
+ 435:   --ash-500: oklch(83.035% 0.01728 88.003);
+ 436: 
+ 437:   /* Paper */
+ 438:   --paper: var(--paper-500);
+ 439:   --paper-muted: var(--paper-100);
+ 440:   --paper-fade: var(--paper-300);
+ 441: 
+ 442:   --paper-50: oklch(100% 0 271.152);
+ 443:   --paper-100: oklch(99.7% 0 271.152);
+ 444:   --paper-200: oklch(99.4% 0 271.152);
+ 445:   --paper-300: oklch(98.8% 0 11.205);
+ 446:   --paper-400: oklch(98.5% 0 11.228);
+ 447:   --paper-500: oklch(98.2% 0 11.251);
+ 448:   --paper-600: oklch(94.6% 0 11.528);
+ 449:   --paper-700: oklch(90.7% 0 11.828);
+ 450:   --paper-800: oklch(87.0% 0 12.104);
+ 451:   --paper-900: oklch(83.0% 0 12.403);
+ 452:   --paper-950: oklch(79.2% 0 12.678);
+ 453: 
+ 454:   /* Alpine Linen */
+ 455:   --alpine-linen: var(--alpine-linen-500);
+ 456:   --alpine-linen-muted: var(--alpine-linen-50);
+ 457:   --alpine-linen-fade: var(--alpine-linen-200);
+ 458: 
+ 459:   --alpine-linen-50: oklch(95.529% 0.00689 88.611);
+ 460:   --alpine-linen-100: oklch(94.9% 0.00817 91.496);
+ 461:   --alpine-linen-200: oklch(94.073% 0.00854 84.498);
+ 462:   --alpine-linen-300: oklch(93.744% 0.00979 87.44);
+ 463:   --alpine-linen-400: oklch(93.441% 0.0098 87.44);
+ 464:   --alpine-linen-500: oklch(93.112% 0.01107 89.719);
+ 465:   --alpine-linen-600: oklch(86.11% 0.01001 87.449);
+ 466:   --alpine-linen-700: oklch(82.385% 0.01012 87.454);
+ 467:   --alpine-linen-800: oklch(78.852% 0.00991 93.626);
+ 468:   --alpine-linen-900: oklch(75.071% 0.00868 91.519);
+ 469:   --alpine-linen-950: oklch(71.325% 0.00788 80.616);
+ 470: 
+ 471:   /* Nude Ember */
+ 472:   --nude-ember: var(--nude-ember-500);
+ 473:   --nude-ember-muted: var(--nude-ember-50);
+ 474:   --nude-ember-fade: var(--nude-ember-200);
+ 475: 
+ 476:   --nude-ember-50: oklch(90.3% 0.0404 19.82);
+ 477:   --nude-ember-100: oklch(88.19% 0.0488 19.69);
+ 478:   --nude-ember-200: oklch(86.4% 0.0574 19.66);
+ 479:   --nude-ember-300: oklch(84.42% 0.0673 19.72);
+ 480:   --nude-ember-400: oklch(82.57% 0.075 19.82);
+ 481:   --nude-ember-500: oklch(80.63% 0.0853 20);
+ 482:   --nude-ember-600: oklch(74.58% 0.0785 20.09);
+ 483:   --nude-ember-700: oklch(68.39% 0.0716 20.19);
+ 484:   --nude-ember-800: oklch(61.96% 0.0632 20.32);
+ 485:   --nude-ember-900: oklch(55.46% 0.0559 20.51);
+ 486:   --nude-ember-950: oklch(48.8% 0.0482 18.95);
+ 487: 
+ 488:   /* Bandana Red */
+ 489:   --bandana-red: var(--bandana-red-500);
+ 490:   --bandana-red-muted: var(--bandana-red-50);
+ 491:   --bandana-red-fade: var(--bandana-red-200);
+ 492: 
+ 493:   --bandana-red-50: oklch(79.486% 0.07949 27.636);
+ 494:   --bandana-red-100: oklch(75.299% 0.09705 27.439);
+ 495:   --bandana-red-200: oklch(71.509% 0.11518 28.159);
+ 496:   --bandana-red-300: oklch(67.869% 0.13347 28.896);
+ 497:   --bandana-red-400: oklch(64.284% 0.15255 29.2);
+ 498:   --bandana-red-500: oklch(61.112% 0.16959 30.026);
+ 499:   --bandana-red-600: oklch(56.693% 0.15586 29.856);
+ 500:   --bandana-red-700: oklch(52.011% 0.1409 30.129);
+ 501:   --bandana-red-800: oklch(47.267% 0.12753 29.398);
+ 502:   --bandana-red-900: oklch(42.358% 0.11172 29.689);
+ 503:   --bandana-red-950: oklch(37.5% 0.09632 29.305);
+ 504: 
+ 505:   /* Oxblood */
+ 506:   --oxblood: var(--oxblood-500);
+ 507:   --oxblood-muted: var(--oxblood-50);
+ 508:   --oxblood-fade: var(--oxblood-200);
+ 509: 
+ 510:   --oxblood-50: oklch(69.448% 0.0434 356.823);
+ 511:   --oxblood-100: oklch(63.03% 0.0538 357.94);
+ 512:   --oxblood-200: oklch(56.52% 0.0649 359.03);
+ 513:   --oxblood-300: oklch(50.15% 0.075 1.01);
+ 514:   --oxblood-400: oklch(43.62% 0.0877 1.58);
+ 515:   --oxblood-500: oklch(37.2% 0.0993 4.1);
+ 516:   --oxblood-600: oklch(34.72% 0.0922 4.19);
+ 517:   --oxblood-700: oklch(32.17% 0.082 4.44);
+ 518:   --oxblood-800: oklch(29.63% 0.0748 3.29);
+ 519:   --oxblood-900: oklch(26.82% 0.0658 2.72);
+ 520:   --oxblood-950: oklch(24.3% 0.0559 3.66);
+ 521: 
+ 522:   /* Oxidized Teal */
+ 523:   --oxidized-teal: var(--oxidized-teal-500);
+ 524:   --oxidized-teal-muted: var(--oxidized-teal-50);
+ 525:   --oxidized-teal-fade: var(--oxidized-teal-200);
+ 526: 
+ 527:   --oxidized-teal-50: oklch(74.96% 0.041 214.65);
+ 528:   --oxidized-teal-100: oklch(69.79% 0.049 215.25);
+ 529:   --oxidized-teal-200: oklch(64.58% 0.0568 215.86);
+ 530:   --oxidized-teal-300: oklch(59.59% 0.0643 215.03);
+ 531:   --oxidized-teal-400: oklch(54.36% 0.0704 216.17);
+ 532:   --oxidized-teal-500: oklch(49.17% 0.0748 217.82);
+ 533:   --oxidized-teal-600: oklch(45.64% 0.0689 218.9);
+ 534:   --oxidized-teal-700: oklch(42.23% 0.0629 216.92);
+ 535:   --oxidized-teal-800: oklch(38.55% 0.0567 218.19);
+ 536:   --oxidized-teal-900: oklch(34.7% 0.0502 217.73);
+ 537:   --oxidized-teal-950: oklch(31.12% 0.0436 217.01);
+ 538: 
+ 539:   /* Lake Forest */
+ 540:   --lake-forest: var(--lake-forest-500);
+ 541:   --lake-forest-muted: var(--lake-forest-50);
+ 542:   --lake-forest-fade: var(--lake-forest-200);
+ 543: 
+ 544:   --lake-forest-50: oklch(66.287% 0.02518 157.442);
+ 545:   --lake-forest-100: oklch(58.922% 0.03132 158.234);
+ 546:   --lake-forest-200: oklch(51.426% 0.03691 157.484);
+ 547:   --lake-forest-300: oklch(43.692% 0.04288 156.575);
+ 548:   --lake-forest-400: oklch(35.974% 0.05097 154.703);
+ 549:   --lake-forest-500: oklch(27.726% 0.05667 152.427);
+ 550:   --lake-forest-600: oklch(25.984% 0.05193 152.019);
+ 551:   --lake-forest-700: oklch(24.195% 0.04646 153.471);
+ 552:   --lake-forest-800: oklch(22.733% 0.04333 152.355);
+ 553:   --lake-forest-900: oklch(20.876% 0.03769 154.41);
+ 554:   --lake-forest-950: oklch(19.003% 0.03243 154.093);
+ 555: 
+ 556:   /* Lodge Yellow */
+ 557:   --lodge-yellow: var(--lodge-yellow-500);
+ 558:   --lodge-yellow-muted: var(--lodge-yellow-50);
+ 559:   --lodge-yellow-fade: var(--lodge-yellow-200);
+ 560: 
+ 561:   --lodge-yellow-50: oklch(94.57% 0.091 96.98);
+ 562:   --lodge-yellow-100: oklch(93.48% 0.1072 96.52);
+ 563:   --lodge-yellow-200: oklch(92.62% 0.1232 96.73);
+ 564:   --lodge-yellow-300: oklch(91.5% 0.1367 96.68);
+ 565:   --lodge-yellow-400: oklch(90.73% 0.1485 96.52);
+ 566:   --lodge-yellow-500: oklch(89.78% 0.1586 95.79);
+ 567:   --lodge-yellow-600: oklch(82.97% 0.1461 95.69);
+ 568:   --lodge-yellow-700: oklch(75.93% 0.1333 96.09);
+ 569:   --lodge-yellow-800: oklch(68.83% 0.1195 95.91);
+ 570:   --lodge-yellow-900: oklch(61.53% 0.106 95.78);
+ 571:   --lodge-yellow-950: oklch(54.01% 0.0921 95.6);
+ 572: 
+ 573:   /* Whiskey Sour */
+ 574:   --whiskey-sour: var(--whiskey-sour-500);
+ 575:   --whiskey-sour-muted: var(--whiskey-sour-50);
+ 576:   --whiskey-sour-fade: var(--whiskey-sour-200);
+ 577: 
+ 578:   --whiskey-sour-50: oklch(91.803% 0.025 75.206);
+ 579:   --whiskey-sour-100: oklch(90.124% 0.03135 75.156);
+ 580:   --whiskey-sour-200: oklch(88.385% 0.03603 75.486);
+ 581:   --whiskey-sour-300: oklch(86.926% 0.0418 76.678);
+ 582:   --whiskey-sour-400: oklch(85.181% 0.0465 76.75);
+ 583:   --whiskey-sour-500: oklch(83.522% 0.0518 75.687);
+ 584:   --whiskey-sour-600: oklch(77.172% 0.04703 74.596);
+ 585:   --whiskey-sour-700: oklch(70.871% 0.04375 76.539);
+ 586:   --whiskey-sour-800: oklch(64.24% 0.03876 75.287);
+ 587:   --whiskey-sour-900: oklch(57.407% 0.03481 74.901);
+ 588:   --whiskey-sour-950: oklch(50.615% 0.03002 76.487);
+ 589: 
+ 590:   /* Copper */
+ 591:   --copper: var(--copper-500);
+ 592:   --copper-muted: var(--copper-50);
+ 593:   --copper-fade: var(--copper-200);
+ 594: 
+ 595:   --copper-50: oklch(76.71% 0.0458 46.64);
+ 596:   --copper-100: oklch(71.79% 0.0558 47.92);
+ 597:   --copper-200: oklch(66.98% 0.0666 47.2);
+ 598:   --copper-300: oklch(62.16% 0.0778 46.56);
+ 599:   --copper-400: oklch(57.36% 0.0894 45.9);
+ 600:   --copper-500: oklch(52.61% 0.1011 45.09);
+ 601:   --copper-600: oklch(48.82% 0.0933 44.32);
+ 602:   --copper-700: oklch(44.98% 0.0839 45.65);
+ 603:   --copper-800: oklch(41.04% 0.0757 44.72);
+ 604:   --copper-900: oklch(37.03% 0.0658 46.59);
+ 605:   --copper-950: oklch(32.87% 0.0571 45.42);
+ 606: 
+ 607:   /* Cowboy Umber */
+ 608:   --cowboy-umber: var(--cowboy-umber-500);
+ 609:   --cowboy-umber-muted: var(--cowboy-umber-50);
+ 610:   --cowboy-umber-fade: var(--cowboy-umber-200);
+ 611: 
+ 612:   --cowboy-umber-50: oklch(69.42% 0.0172 32.03);
+ 613:   --cowboy-umber-100: oklch(62.99% 0.0204 34.3);
+ 614:   --cowboy-umber-200: oklch(56.19% 0.0248 31.86);
+ 615:   --cowboy-umber-300: oklch(49.41% 0.0288 33.63);
+ 616:   --cowboy-umber-400: oklch(42.33% 0.0356 31.45);
+ 617:   --cowboy-umber-500: oklch(35.13% 0.0409 33.02);
+ 618:   --cowboy-umber-600: oklch(32.84% 0.0368 32.17);
+ 619:   --cowboy-umber-700: oklch(30.48% 0.033 33.88);
+ 620:   --cowboy-umber-800: oklch(28.22% 0.0307 35.32);
+ 621:   --cowboy-umber-900: oklch(25.8% 0.0263 34.53);
+ 622:   --cowboy-umber-950: oklch(23.32% 0.0217 33.36);
+ 623: 
+ 624:   /* Smoke */
+ 625:   --smoke: var(--smoke-500);
+ 626:   --smoke-muted: var(--smoke-50);
+ 627:   --smoke-fade: var(--smoke-200);
+ 628: 
+ 629:   --smoke-50: oklch(69.02% 0.0049 134.86);
+ 630:   --smoke-100: oklch(62.33% 0.0057 145.51);
+ 631:   --smoke-200: oklch(55.51% 0.0071 137.78);
+ 632:   --smoke-300: oklch(48.51% 0.0073 137.79);
+ 633:   --smoke-400: oklch(41.12% 0.0097 139.44);
+ 634:   --smoke-500: oklch(33.51% 0.0102 139.44);
+ 635:   --smoke-600: oklch(31.27% 0.0082 137.81);
+ 636:   --smoke-700: oklch(29.27% 0.0083 137.81);
+ 637:   --smoke-800: oklch(26.86% 0.007 145.38);
+ 638:   --smoke-900: oklch(24.77% 0.0071 145.36);
+ 639:   --smoke-950: oklch(22.35% 0.0049 145.41);
+ 640: }
+ 641: 
+ 642: @theme inline {
+ 643:   --color-*: initial;
+ 644:   --color-mist: var(--mist);
+ 645:   --color-ash: var(--ash);
+ 646:   --color-paper: var(--paper);
+ 647:   --color-paper-muted: var(--paper-muted);
+ 648:   --color-paper-fade: var(--paper-fade);
+ 649:   --color-alpine-linen: var(--alpine-linen);
+ 650:   --color-nude-ember: var(--nude-ember);
+ 651:   --color-bandana-red: var(--bandana-red);
+ 652:   --color-oxblood: var(--oxblood);
+ 653:   --color-oxidized-teal: var(--oxidized-teal);
+ 654:   --color-lake-forest: var(--lake-forest);
+ 655:   --color-lodge-yellow: var(--lodge-yellow);
+ 656:   --color-whiskey-sour: var(--whiskey-sour);
+ 657:   --color-copper: var(--copper);
+ 658:   --color-cowboy-umber: var(--cowboy-umber);
+ 659:   --color-smoke: var(--smoke);
+ 660: }
+ 661:   </script>
+ 662: 
+ 663:   <script id="demo-theme-css" type="text/plain">
+ 664: @theme inline {
+ 665:   --color-foreground: var(--foreground);
+ 666:   --color-background: var(--background);
+ 667:   --color-primary: var(--primary);
+ 668:   --color-primary-foreground: var(--primary-foreground);
+ 669:   --color-secondary: var(--secondary);
+ 670:   --color-secondary-foreground: var(--secondary-foreground);
+ 671:   --color-accent: var(--accent);
+ 672:   --color-accent-foreground: var(--accent-foreground);
+ 673:   --color-emphasis: var(--copper);
+ 674:   --color-emphasis-foreground: var(--alpine-linen);
+ 675:   --color-error: var(--bandana-red);
+ 676:   --color-error-foreground: var(--alpine-linen-muted);
+ 677:   --color-popover: var(--popover);
+ 678:   --color-popover-foreground: var(--popover-foreground);
+ 679:   --color-card: var(--card);
+ 680:   --color-card-foreground: var(--card-foreground);
+ 681:   --color-muted: var(--muted);
+ 682:   --color-muted-foreground: var(--muted-foreground);
+ 683:   --color-input: var(--input);
+ 684:   --color-input-foreground: var(--foreground);
+ 685:   --color-chart-1: var(--chart-1);
+ 686:   --color-chart-2: var(--chart-2);
+ 687:   --color-chart-3: var(--chart-3);
+ 688:   --color-chart-4: var(--chart-4);
+ 689:   --color-chart-5: var(--chart-5);
+ 690:   --color-ring: var(--ring);
+ 691:   --color-sidebar: var(--sidebar);
+ 692:   --color-sidebar-foreground: var(--sidebar-foreground);
+ 693:   --color-sidebar-primary: var(--sidebar-primary);
+ 694:   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+ 695:   --color-sidebar-accent: var(--sidebar-accent);
+ 696:   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+ 697:   --color-sidebar-border: var(--sidebar-border);
+ 698:   --color-sidebar-ring: var(--sidebar-ring);
+ 699:   --color-destructive: var(--destructive);
+ 700:   --color-destructive-foreground: var(--destructive-foreground);
+ 701:   --color-border: var(--border);
+ 702: }
+ 703: 
+ 704: :root {
+ 705:   --foreground: oklch(0.3569 0.0491 155.2226);
+ 706:   --background: oklch(0.8611 0.0101 87.4781);
+ 707: 
+ 708:   --primary: oklch(0.3569 0.0491 155.2226);
+ 709:   --primary-foreground: oklch(0.9311 0.0112 89.7258);
+ 710: 
+ 711:   --secondary: oklch(0.3351 0.0102 139.4366);
+ 712:   --secondary-foreground: oklch(0.9311 0.0112 89.7258);
+ 713: 
+ 714:   --accent: oklch(0.6974 0.0223 156.5999);
+ 715:   --accent-foreground: oklch(0.9311 0.0112 89.7258);
+ 716: 
+ 717:   --emphasis: var(--copper);
+ 718:   --emphasis-foreground: var(--alpine-linen);
+ 719: 
+ 720:   --error: var(--bandana-red);
+ 721:   --error-foreground: var(--alpine-linen-muted);
+ 722: 
+ 723:   --popover: oklch(0.9584 0.0029 84.5591);
+ 724:   --popover-foreground: oklch(0.3569 0.0491 155.2226);
+ 725: 
+ 726:   --card: oklch(0.946 0.0041 91.4475);
+ 727:   --card-foreground: oklch(0.3569 0.0491 155.2226);
+ 728: 
+ 729:   --muted: oklch(0.8611 0.0101 87.4781);
+ 730:   --muted-foreground: oklch(0.4638 0.0396 156.4351);
+ 731: 
+ 732:   --input: oklch(0.9584 0.0029 84.5591);
+ 733:   --input-foreground: oklch(0.3569 0.0491 155.2226);
+ 734: 
+ 735:   --chart-1: oklch(0.8978 0.1586 95.7864);
+ 736:   --chart-2: oklch(0.8063 0.0853 19.9987);
+ 737:   --chart-3: oklch(0.6111 0.1696 30.044);
+ 738:   --chart-4: oklch(0.4917 0.0748 217.824);
+ 739:   --chart-5: oklch(0.3513 0.0409 33.015);
+ 740: 
+ 741:   --ring: oklch(0.9859 0.0011 17.178);
+ 742: 
+ 743:   --sidebar: oklch(0.8893 0.0075 80.7199);
+ 744:   --sidebar-foreground: oklch(0.3569 0.0491 155.2226);
+ 745: 
+ 746:   --sidebar-primary: oklch(0.3569 0.0491 155.2226);
+ 747:   --sidebar-primary-foreground: oklch(0.9311 0.0112 89.7258);
+ 748: 
+ 749:   --sidebar-accent: oklch(0.9163 0.0058 84.5672);
+ 750:   --sidebar-accent-foreground: oklch(0.3569 0.0491 155.2226);
+ 751: 
+ 752:   --sidebar-border: oklch(0.3569 0.0491 155.2226);
+ 753:   --sidebar-ring: oklch(0.9726 0.0026 106.4485);
+ 754: 
+ 755:   --shadow-card: 0 4px 20px -2px var(--paper-700);
+ 756: 
+ 757:   --destructive: oklch(0.3513 0.0409 33.015);
+ 758:   --destructive-foreground: oklch(0.9851 0 0);
+ 759: 
+ 760:   --border: oklch(0.3569 0.0491 155.2226);
+ 761: 
+ 762:   /* Calendar date status colors. */
+ 763:   --calendar-date-foreground: var(--color-primary-foreground);
+ 764:   --calendar-date-muted-foreground: color-mix(in srgb, var(--color-primary-foreground) 45%, transparent);
+ 765:   --calendar-date-disabled-foreground: color-mix(in srgb, var(--color-primary-foreground) 20%, transparent);
+ 766:   --calendar-date-selected-bg: var(--button-primary-foreground);
+ 767:   --calendar-date-selected-foreground: var(--button-primary);
+ 768:   --calendar-date-range-bg: color-mix(in srgb, var(--color-emphasis) 10%, transparent);
+ 769:   --calendar-date-restricted-foreground: var(--color-emphasis);
+ 770:   --calendar-date-restricted-ring: color-mix(in srgb, var(--color-emphasis) 35%, transparent);
+ 771:   --calendar-date-hover-bg: var(--color-emphasis);
+ 772:   --calendar-date-hover-cell-bg: color-mix(in srgb, var(--color-primary-foreground) 10%, transparent);
+ 773:   --calendar-date-hover-foreground: var(--color-paper);
+ 774:   --calendar-date-rate-foreground: color-mix(in srgb, var(--color-primary-foreground) 65%, transparent);
+ 775:   --calendar-date-rate-unavailable-foreground: color-mix(in srgb, var(--color-primary-foreground) 30%, transparent);
+ 776:   --calendar-date-focus-ring: var(--color-emphasis);
+ 777:   --calendar-date-ring-offset-bg: var(--color-primary);
+ 778:   --calendar-tooltip-bg: var(--color-primary-foreground);
+ 779:   --calendar-tooltip-foreground: var(--color-primary);
+ 780: }
+ 781:   </script>
+ 782: 
+ 783:   <script id="demo-utilities-css" type="text/plain">
+ 784: :root {
+ 785:   --button-primary: var(--color-foreground);
+ 786:   --button-primary-foreground: var(--color-primary);
+ 787:   --color-button-primary-hover: oklch(58.922% 0.03132 158.234);
+ 788: 
+ 789:   --button-secondary: var(--secondary-foreground);
+ 790:   --button-secondary-foreground: var(--secondary);
+ 791:   --button-secondary-hover: color-mix(in srgb, var(--secondary-foreground) 50%, 50% black);
+ 792: 
+ 793:   --reference-button-secondary-hover: var(--button-secondary-hover);
+ 794: }
+ 795: 
+ 796: @theme {
+ 797:   --radius-btn-xs: 10px;
+ 798:   --radius-btn-sm: 12px;
+ 799:   --radius-btn: 14px;
+ 800:   --color-button-primary: oklch(98.2% 0.00 11.251);
+ 801:   --color-button-primary-foreground: oklch(27.726% 0.05667 152.427);
+ 802:   --color-button-primary-hover: oklch(58.922% 0.03132 158.234);
+ 803: 
+ 804:   --color-button-secondary: oklch(93.112% 0.01107 89.719);
+ 805:   --color-button-secondary-foreground: oklch(27.726% 0.05667 152.427);
+ 806:   --color-button-secondary-hover: oklch(94.9% 0.00817 91.496);
+ 807: }
+ 808: 
+ 809: @utility control-color-dark {
+ 810:   --bg: var(--lake-forest);
+ 811:   --fg: var(--paper);
+ 812:   --border: var(--lake-forest);
+ 813: }
+ 814: @utility control-color-light {
+ 815:   --bg: var(--paper);
+ 816:   --fg: var(--lake-forest);
+ 817:   --border: var(--paper);
+ 818: }
+ 819: @utility control-color-alpine-linen {
+ 820:   --bg: var(--alpine-linen);
+ 821:   --fg: var(--lake-forest);
+ 822:   --border: var(--alpine-linen-fade);
+ 823: }
+ 824: @utility control-color-cowboy-umber {
+ 825:   --bg: var(--cowboy-umber);
+ 826:   --fg: var(--alpine-linen);
+ 827:   --border: var(--cowboy-umber-fade);
+ 828: }
+ 829: @utility control-color-smoke {
+ 830:   --bg: var(--smoke);
+ 831:   --fg: var(--paper);
+ 832:   --border: var(--smoke-fade);
+ 833: }
+ 834: @utility control-color-lake-forest {
+ 835:   --bg: var(--lake-forest);
+ 836:   --fg: var(--alpine-linen);
+ 837:   --border: var(--lake-forest-fade);
+ 838: }
+ 839: @utility control-color-copper {
+ 840:   --bg: var(--copper);
+ 841:   --fg: var(--alpine-linen-200);
+ 842:   --border: var(--copper-fade);
+ 843: }
+ 844: @utility control-color-oxblood {
+ 845:   --bg: var(--oxblood);
+ 846:   --fg: var(--alpine-linen-200);
+ 847:   --border: var(--oxblood-fade);
+ 848: }
+ 849: @utility control-color-oxidized-teal {
+ 850:   --bg: var(--oxidized-teal);
+ 851:   --fg: var(--paper);
+ 852:   --border: var(--oxidized-teal-fade);
+ 853: }
+ 854: @utility control-color-bandana-red {
+ 855:   --bg: var(--bandana-red);
+ 856:   --fg: var(--paper);
+ 857:   --border: var(--bandana-red-fade);
+ 858: }
+ 859: @utility control-color-whiskey-sour {
+ 860:   --bg: var(--whiskey-sour);
+ 861:   --fg: var(--cowboy-umber);
+ 862:   --border: var(--whiskey-sour-fade);
+ 863: }
+ 864: @utility control-color-lodge-yellow {
+ 865:   --bg: var(--lodge-yellow);
+ 866:   --fg: var(--lake-forest);
+ 867:   --border: var(--lodge-yellow-fade);
+ 868: }
+ 869: @utility control-color-nude-ember {
+ 870:   --bg: var(--nude-ember);
+ 871:   --fg: var(--lake-forest);
+ 872:   --border: var(--nude-ember-fade);
+ 873: }
+ 874: @utility control-color-paper {
+ 875:   --bg: var(--paper);
+ 876:   --fg: var(--smoke);
+ 877:   --border: var(--smoke-fade);
+ 878: }
+ 879: 
+ 880: @utility focus-default {
+ 881:   --button-bg: var(--secondary);
+ 882:   --button-fg: var(--secondary-foreground);
+ 883:   --icon-bg: var(--secondary-foreground);
+ 884:   --icon-fg: var(--secondary);
+ 885:   --invert-bg: var(--secondary-foreground);
+ 886:   --invert-fg: var(--secondary);
+ 887: }
+ 888: @utility focus-hover {
+ 889:   --button-bg: var(--accent-foreground);
+ 890:   --button-fg: var(--accent);
+ 891:   --icon-bg: var(--accent);
+ 892:   --icon-fg: var(--accent-foreground);
+ 893:   --invert-bg: var(--accent-foreground);
+ 894:   --invert-fg: var(--muted-foreground);
+ 895: }
+ 896: @utility focus-active {
+ 897:   --button-bg: var(--accent);
+ 898:   --button-fg: var(--paper);
+ 899:   --icon-bg: var(--paper);
+ 900:   --icon-fg: var(--accent);
+ 901:   --invert-bg: var(--accent-foreground);
+ 902:   --invert-fg: var(--accent);
+ 903: }
+ 904: @utility focus-disabled {
+ 905:   --button-bg: transparent;
+ 906:   --button-fg: transparent;
+ 907:   --icon-bg: var(--secondary);
+ 908:   --icon-fg: var(--secondary-foreground);
+ 909:   --invert-bg: var(--alpine-linen-muted);
+ 910:   --invert-fg: var(--smoke-fade);
+ 911: }
+ 912: 
+ 913: @layer components {
+ 914:   [data-offer-theme="ride-easy"] {
+ 915:     --offer-bg: #ffffff;
+ 916:     --offer-border: var(--smoke);
+ 917:     --offer-fg: var(--smoke);
+ 918:     --rate-fg: var(--smoke);
+ 919:     --offer-eyebrow-color: var(--bandana-red);
+ 920:     --offer-accent: var(--smoke);
+ 921:     --offer-callout-bg: transparent;
+ 922:     --offer-callout-fg: transparent;
+ 923:     --offer-input-bg: var(--paper);
+ 924:     --offer-input-fg: var(--smoke);
+ 925:     --offer-error-fg: var(--bandana-red);
+ 926:     --panel-bg: #f2f2f2;
+ 927:     --panel-border: var(--smoke);
+ 928:     --ticket-bg: #ffffff;
+ 929:     --ticket-border: rgba(52, 56, 51, 0.12);
+ 930:     --text-primary: #221c18;
+ 931:     --text-secondary: #73716d;
+ 932:     --close-btn: var(--smoke);
+ 933:   }
+ 934: 
+ 935:   [data-offer-theme="plan-ahead"] {
+ 936:     --offer-bg: var(--mist);
+ 937:     --offer-border: var(--smoke);
+ 938:     --offer-fg: var(--black);
+ 939:     --rate-fg: var(--black);
+ 940:     --offer-eyebrow-color: var(--smoke);
+ 941:     --offer-accent: var(--smoke);
+ 942:     --offer-callout-bg: transparent;
+ 943:     --offer-callout-fg: transparent;
+ 944:     --offer-input-bg: #ffffff;
+ 945:     --offer-input-fg: var(--smoke);
+ 946:     --offer-error-fg: var(--oxblood);
+ 947:     --panel-bg: #f2f2f2;
+ 948:     --panel-border: var(--smoke);
+ 949:     --ticket-bg: #ffffff;
+ 950:     --ticket-border: rgba(52, 56, 51, 0.15);
+ 951:     --text-primary: #000000;
+ 952:     --text-secondary: #73716d;
+ 953:     --close-btn: var(--smoke);
+ 954:   }
+ 955: 
+ 956:   [data-offer-theme="stay-while"] {
+ 957:     --offer-bg: var(--smoke);
+ 958:     --offer-border: var(--alpine-linen);
+ 959:     --offer-fg: var(--alpine-linen);
+ 960:     --rate-fg: var(--alpine-linen);
+ 961:     --offer-eyebrow-color: var(--alpine-linen);
+ 962:     --offer-accent: var(--alpine-linen);
+ 963:     --offer-callout-bg: transparent;
+ 964:     --offer-callout-fg: transparent;
+ 965:     --offer-input-bg: var(--alpine-linen);
+ 966:     --offer-input-fg: var(--smoke);
+ 967:     --offer-error-fg: var(--whiskey-sour);
+ 968:     --panel-bg: #343833;
+ 969:     --panel-border: var(--alpine-linen);
+ 970:     --ticket-bg: #272b26;
+ 971:     --ticket-border: rgba(235, 232, 224, 0.25);
+ 972:     --text-primary: var(--alpine-linen);
+ 973:     --text-secondary: rgba(235, 232, 224, 0.72);
+ 974:     --close-btn: var(--alpine-linen);
+ 975:   }
+ 976: 
+ 977:   [data-offer-theme="sunup"] {
+ 978:     --offer-bg: var(--alpine-linen);
+ 979:     --offer-border: var(--copper);
+ 980:     --offer-fg: var(--copper);
+ 981:     --rate-fg: var(--copper);
+ 982:     --offer-eyebrow-color: var(--oxblood);
+ 983:     --offer-accent: var(--copper);
+ 984:     --offer-callout-bg: transparent;
+ 985:     --offer-callout-fg: transparent;
+ 986:     --offer-input-bg: #ffffff;
+ 987:     --offer-input-fg: var(--copper);
+ 988:     --offer-error-fg: var(--oxblood);
+ 989:     --panel-bg: var(--alpine-linen);
+ 990:     --panel-border: var(--copper);
+ 991:     --ticket-bg: #faf8f5;
+ 992:     --ticket-border: rgba(154, 86, 54, 0.25);
+ 993:     --text-primary: var(--oxblood);
+ 994:     --text-secondary: var(--copper);
+ 995:     --close-btn: var(--copper);
+ 996:   }
+ 997: 
+ 998:   [data-offer-theme="outfit"] {
+ 999:     --offer-bg: var(--lake-forest);
+1000:     --offer-border: var(--nude-ember);
+1001:     --offer-fg: var(--nude-ember);
+1002:     --rate-fg: var(--nude-ember);
+1003:     --offer-eyebrow-color: var(--nude-ember);
+1004:     --offer-accent: var(--nude-ember);
+1005:     --offer-callout-bg: var(--nude-ember);
+1006:     --offer-callout-fg: var(--lake-forest);
+1007:     --offer-input-bg: var(--alpine-linen);
+1008:     --offer-input-fg: var(--lake-forest);
+1009:     --offer-error-fg: var(--rose-200);
+1010:     --panel-bg: var(--lake-forest);
+1011:     --panel-border: var(--nude-ember);
+1012:     --ticket-bg: #153c22;
+1013:     --ticket-border: rgba(242, 170, 169, 0.25);
+1014:     --text-primary: var(--alpine-linen);
+1015:     --text-secondary: rgba(235, 232, 224, 0.75);
+1016:     --close-btn: var(--nude-ember);
+1017:   }
+1018: }
+1019: 
+1020: .rc-page {
+1021:   --rc-ink: var(--lake-forest);
+1022:   --rc-paper: var(--paper);
+1023:   --rc-free: var(--lake-forest-fade);
+1024:   --rc-kept: var(--copper);
+1025:   --rc-locked: var(--oxblood);
+1026:   --rc-line: color-mix(in oklab, var(--lake-forest) 18%, transparent);
+1027: }
+1028: 
+1029: .rc-production-page {
+1030:   --rc-ink: var(--card-foreground, var(--foreground));
+1031:   --rc-paper: var(--card, var(--background));
+1032:   --rc-free: var(--muted-foreground, var(--foreground));
+1033:   --rc-kept: var(--accent, var(--primary));
+1034:   --rc-locked: var(--destructive, var(--bandana-red));
+1035:   --rc-line: color-mix(in oklab, var(--border, var(--foreground)) 28%, transparent);
+1036: }
+1037: 
+1038: @layer components {
+1039:   [data-card-theme="paper"] {
+1040:     --card-bg: var(--paper);
+1041:     --card-border: var(--lake-forest);
+1042:     --card-title: var(--lake-forest);
+1043:     --card-text: var(--lake-forest);
+1044:     --card-accent: var(--lake-forest-300);
+1045:     --card-pill: var(--lake-forest-300);
+1046:     --card-placeholder-text: color-mix(in srgb, var(--cowboy-umber) 45%, transparent);
+1047:     --card-badge-bg: color-mix(in srgb, var(--lake-forest) 90%, transparent);
+1048:     --card-badge-text: var(--paper);
+1049:     --card-badge-icon: var(--nude-ember);
+1050:     --card-focus-ring: var(--copper);
+1051:   }
+1052: 
+1053:   [data-card-theme="copper"] {
+1054:     --card-bg: var(--alpine-linen);
+1055:     --card-border: var(--alpine-linen);
+1056:     --card-title: var(--smoke);
+1057:     --card-text: var(--smoke);
+1058:     --card-accent: color-mix(in srgb, var(--smoke) 78%, black);
+1059:     --card-pill: var(--smoke);
+1060:     --card-placeholder-text: color-mix(in srgb, var(--smoke) 45%, transparent);
+1061:     --card-badge-bg: color-mix(in srgb, var(--smoke) 90%, transparent);
+1062:     --card-badge-text: var(--paper);
+1063:     --card-badge-icon: var(--copper);
+1064:     --card-focus-ring: var(--cowboy-umber);
+1065:   }
+1066: 
+1067:   [data-card-theme="lake-forest"] {
+1068:     --card-bg: var(--lake-forest);
+1069:     --card-border: var(--lake-forest);
+1070:     --card-title: var(--paper);
+1071:     --card-text: var(--paper);
+1072:     --card-accent: var(--alpine-linen);
+1073:     --card-pill: var(--paper);
+1074:     --card-placeholder-text: color-mix(in srgb, var(--paper) 45%, transparent);
+1075:     --card-badge-bg: color-mix(in srgb, var(--paper) 90%, transparent);
+1076:     --card-badge-text: var(--lake-forest);
+1077:     --card-badge-icon: var(--lake-forest);
+1078:     --card-focus-ring: var(--alpine-linen);
+1079:   }
+1080: }
+1081:   </script>
+1082: 
+1083:   <script>
+1084:     /**
+1085:      * =========================================================================
+1086:      * CSS TOKEN & COLOR VARIABLE INSPECTOR ENGINE
+1087:      * =========================================================================
+1088:      * 1. Parses 3 CSS files (Master Colors, Theme, Component/Utilities) into
+1089:      *    scoped custom-property declarations.
+1090:      * 2. Builds a unified global variable table (:root + @theme + @theme inline)
+1091:      *    so cross-file references resolve accurately in the browser.
+1092:      * 3. Resolves OKLCH, color-mix(), hex, rgb(), and var() chains natively
+1093:      *    via a live DOM probe + 1x1 canvas pixel sampler.
+1094:      */
+1095:     const ICONS = {
+1096:       master: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>`,
+1097:       theme: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>`,
+1098:       utilities: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>`,
+1099:       alert: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>`,
+1100:       check: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>`,
+1101:       columns: `<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M12 3v18"></path></svg>`,
+1102:     };
+1103: 
+1104:     const FILE_META = [
+1105:       {
+1106:         key: 'master',
+1107:         num: '01',
+1108:         title: 'Master Color Palette',
+1109:         subtitle: 'Foundation brand shades & Tailwind color aliases',
+1110:         icon: ICONS.master,
+1111:         sectionId: 'section-master',
+1112:       },
+1113:       {
+1114:         key: 'theme',
+1115:         num: '02',
+1116:         title: 'Theme Layer (index.css)',
+1117:         subtitle: 'Semantic roles, surface/ink pairs & calendar status tokens',
+1118:         icon: ICONS.theme,
+1119:         sectionId: 'section-theme',
+1120:       },
+1121:       {
+1122:         key: 'utilities',
+1123:         num: '03',
+1124:         title: 'Component & Utilities Layer',
+1125:         subtitle: 'Button tokens, control palettes, focus states & offer/card themes',
+1126:         icon: ICONS.utilities,
+1127:         sectionId: 'section-utilities',
+1128:       },
+1129:     ];
+1130: 
+1131:     const state = {
+1132:       sources: {
+1133:         master: { label: 'colors.css (Demo)', css: '' },
+1134:         theme: { label: 'index.css (Demo)', css: '' },
+1135:         utilities: { label: 'utilities.css (Demo)', css: '' },
+1136:       },
+1137:       parsed: {
+1138:         master: [],
+1139:         theme: [],
+1140:         utilities: [],
+1141:       },
+1142:       globalMap: new Map(), // --varName -> { value, fileKey, scope }
+1143:       search: '',
+1144:       includeThemeAliases: true,
+1145:       unresolvedOnly: false,
+1146:       viewMode: 'grid', // 'grid' | 'table'
+1147:     };
+1148: 
+1149:     // Reusable 1x1 canvas for converting any browser-resolved CSS color (oklch, oklab, color-mix, etc.) to sRGB Hex
+1150:     const sampleCanvas = document.createElement('canvas');
+1151:     sampleCanvas.width = 1;
+1152:     sampleCanvas.height = 1;
+1153:     const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+1154: 
+1155:     /**
+1156:      * Strip CSS block comments while preserving line structure.
+1157:      */
+1158:     function stripCssComments(css) {
+1159:       return String(css || '').replace(/\/\*[\s\S]*?\*\//g, '');
+1160:     }
+1161: 
+1162:     /**
+1163:      * Normalize a selector stack into a clean scope label (unwrapping @layer blocks).
+1164:      */
+1165:     function normalizeScopeLabel(stack) {
+1166:       const meaningful = stack
+1167:         .map((s) => s.replace(/\s+/g, ' ').trim())
+1168:         .filter((s) => s && !/^@layer\b/i.test(s) && !/^@media\b/i.test(s) && !/^@supports\b/i.test(s));
+1169:       if (meaningful.length === 0) return ':root';
+1170:       return meaningful.join(' › ');
+1171:     }
+1172: 
+1173:     /**
+1174:      * Determine whether a scope contributes to the global :root/@theme namespace.
+1175:      */
+1176:     function isGlobalScope(scope) {
+1177:       return scope === ':root' || /^@theme(\s+inline)?$/i.test(scope);
+1178:     }
+1179: 
+1180:     /**
+1181:      * Heuristic filter to skip non-color custom properties (radii, fonts, spacing, shadows).
+1182:      */
+1183:     function isLikelyNonColorToken(name, rawValue) {
+1184:       const n = name.toLowerCase();
+1185:       const v = rawValue.trim().toLowerCase();
+1186: 
+1187:       if (n.includes('*') || v === 'initial' || v === 'unset') return true;
+1188:       if (/^--(font|radius|spacing|text-size|leading|tracking|duration|ease|z-|shadow|border-btn|rate-card-radius|rate-overlay|rate-primary-font|rate-secondary-font|ap-.*(radius|padding|height|width))/.test(n)) {
+1189:         return true;
+1190:       }
+1191:       if (/^\d+(\.\d+)?(px|rem|em|%|vh|vw|dvh|ms|s|ch)$/.test(v)) return true;
+1192:       if (/^["'].*["']/.test(v) || /\b(serif|sans-serif|monospace)\b/.test(v)) return true;
+1193:       if (/^\d+px\s+\d+px/.test(v)) return true; // box-shadow shorthand
+1194:       return false;
+1195:     }
+1196: 
+1197:     /**
+1198:      * Parse all custom property declarations from a CSS string, preserving scope.
+1199:      */
+1200:     function parseCssDeclarations(css, fileKey) {
+1201:       const clean = stripCssComments(css);
+1202:       const results = [];
+1203:       const stack = [];
+1204:       let buffer = '';
+1205:       let inString = null;
+1206:       let parenDepth = 0;
+1207: 
+1208:       const flushDeclaration = (stmt) => {
+1209:         const trimmed = stmt.trim();
+1210:         if (!trimmed.startsWith('--')) return;
+1211:         const colonIdx = trimmed.indexOf(':');
+1212:         if (colonIdx === -1) return;
+1213: 
+1214:         const name = trimmed.slice(0, colonIdx).trim();
+1215:         const rawValue = trimmed.slice(colonIdx + 1).replace(/\s+/g, ' ').trim();
+1216:         if (!name || !rawValue || isLikelyNonColorToken(name, rawValue)) return;
+1217: 
+1218:         const scope = normalizeScopeLabel(stack);
+1219:         results.push({
+1220:           fileKey,
+1221:           scope,
+1222:           name,
+1223:           rawValue,
+1224:           isGlobal: isGlobalScope(scope),
+1225:           isThemeAlias: /^@theme(\s+inline)?$/i.test(scope),
+1226:         });
+1227:       };
+1228: 
+1229:       for (let i = 0; i < clean.length; i++) {
+1230:         const ch = clean[i];
+1231: 
+1232:         if (inString) {
+1233:           buffer += ch;
+1234:           if (ch === inString && clean[i - 1] !== '\\') inString = null;
+1235:           continue;
+1236:         }
+1237: 
+1238:         if (ch === '"' || ch === "'") {
+1239:           inString = ch;
+1240:           buffer += ch;
+1241:           continue;
+1242:         }
+1243: 
+1244:         if (ch === '(') {
+1245:           parenDepth++;
+1246:           buffer += ch;
+1247:           continue;
+1248:         }
+1249:         if (ch === ')') {
+1250:           parenDepth = Math.max(0, parenDepth - 1);
+1251:           buffer += ch;
+1252:           continue;
+1253:         }
+1254: 
+1255:         if (ch === '{' && parenDepth === 0) {
+1256:           stack.push(buffer.trim());
+1257:           buffer = '';
+1258:           continue;
+1259:         }
+1260: 
+1261:         if (ch === '}' && parenDepth === 0) {
+1262:           if (buffer.trim()) flushDeclaration(buffer);
+1263:           buffer = '';
+1264:           stack.pop();
+1265:           continue;
+1266:         }
+1267: 
+1268:         if (ch === ';' && parenDepth === 0) {
+1269:           flushDeclaration(buffer);
+1270:           buffer = '';
+1271:           continue;
+1272:         }
+1273: 
+1274:         buffer += ch;
+1275:       }
+1276: 
+1277:       return results;
+1278:     }
+1279: 
+1280:     /**
+1281:      * Extract all direct var(--name) references from a CSS value string.
+1282:      */
+1283:     function extractVarReferences(value) {
+1284:       const refs = [];
+1285:       const re = /var\(\s*(--[a-zA-Z0-9_-]+)/g;
+1286:       let match;
+1287:       while ((match = re.exec(value)) !== null) {
+1288:         refs.push(match[1]);
+1289:       }
+1290:       return refs;
+1291:     }
+1292: 
+1293:     /**
+1294:      * Trace upstream var() references across local scope and the unified global map.
+1295:      */
+1296:     function traceVariableChain(rawValue, localScopeMap) {
+1297:       const chain = [];
+1298:       const visited = new Set();
+1299:       const queue = extractVarReferences(rawValue);
+1300: 
+1301:       while (queue.length > 0 && chain.length < 16) {
+1302:         const varName = queue.shift();
+1303:         if (visited.has(varName)) continue;
+1304:         visited.add(varName);
+1305: 
+1306:         const localDef = localScopeMap.get(varName);
+1307:         const globalDef = state.globalMap.get(varName);
+1308:         const def = localDef || globalDef;
+1309: 
+1310:         if (!def) {
+1311:           chain.push({
+1312:             varName,
+1313:             missing: true,
+1314:             rawValue: 'Not defined in loaded CSS files',
+1315:             fileKey: null,
+1316:             scope: null,
+1317:           });
+1318:           continue;
+1319:         }
+1320: 
+1321:         chain.push({
+1322:           varName,
+1323:           missing: false,
+1324:           rawValue: def.rawValue,
+1325:           fileKey: def.fileKey,
+1326:           scope: def.scope,
+1327:         });
+1328: 
+1329:         for (const nextRef of extractVarReferences(def.rawValue)) {
+1330:           if (!visited.has(nextRef)) queue.push(nextRef);
+1331:         }
+1332:       }
+1333: 
+1334:       return chain;
+1335:     }
+1336: 
+1337:     /**
+1338:      * Sample any browser-computed CSS color string via a 1x1 canvas to extract sRGB Hex & luminance.
+1339:      */
+1340:     function sampleColorToHex(computedCss) {
+1341:       if (!computedCss || computedCss === 'transparent') {
+1342:         return { hex: 'TRANSPARENT', isLight: true, alpha: 0 };
+1343:       }
+1344: 
+1345:       try {
+1346:         sampleCtx.clearRect(0, 0, 1, 1);
+1347:         sampleCtx.fillStyle = '#000000';
+1348:         sampleCtx.fillStyle = computedCss;
+1349:         sampleCtx.fillRect(0, 0, 1, 1);
+1350:         const [r, g, b, a] = sampleCtx.getImageData(0, 0, 1, 1).data;
+1351: 
+1352:         const toHex = (n) => n.toString(16).padStart(2, '0').toUpperCase();
+1353:         const alphaPct = Math.round((a / 255) * 100);
+1354:         const hex =
+1355:           a === 0
+1356:             ? 'TRANSPARENT'
+1357:             : a < 255
+1358:               ? `#${toHex(r)}${toHex(g)}${toHex(b)} (${alphaPct}%)`
+1359:               : `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+1360: 
+1361:         // Relative perceived luminance blended over white checkerboard for pill readability
+1362:         const af = a / 255;
+1363:         const br = r * af + 244 * (1 - af);
+1364:         const bg = g * af + 244 * (1 - af);
+1365:         const bb = b * af + 245 * (1 - af);
+1366:         const luminance = (0.299 * br + 0.587 * bg + 0.114 * bb) / 255;
+1367: 
+1368:         return { hex, isLight: luminance > 0.62, alpha: af };
+1369:       } catch {
+1370:         return { hex: 'N/A', isLight: true, alpha: 1 };
+1371:       }
+1372:     }
+1373: 
+1374:     /**
+1375:      * Parse all 3 CSS files, inject variables into the live browser sandbox,
+1376:      * compute exact rendered colors, and re-render all 3 sections.
+1377:      */
+1378:     function analyzeAllFiles() {
+1379:       state.globalMap.clear();
+1380: 
+1381:       const rawByFile = {
+1382:         master: parseCssDeclarations(state.sources.master.css, 'master'),
+1383:         theme: parseCssDeclarations(state.sources.theme.css, 'theme'),
+1384:         utilities: parseCssDeclarations(state.sources.utilities.css, 'utilities'),
+1385:       };
+1386: 
+1387:       // Populate unified global variable map in cascade order (master -> theme -> utilities)
+1388:       for (const key of ['master', 'theme', 'utilities']) {
+1389:         for (const decl of rawByFile[key]) {
+1390:           if (decl.isGlobal) {
+1391:             state.globalMap.set(decl.name, decl);
+1392:           }
+1393:         }
+1394:       }
+1395: 
+1396:       // Inject all global variables onto #css-probe-sandbox so browser computes var(), oklch(), color-mix()
+1397:       const styleEl = document.getElementById('injected-token-styles');
+1398:       const globalDeclsCss = Array.from(state.globalMap.entries())
+1399:         .map(([k, d]) => `  ${k}: ${d.rawValue};`)
+1400:         .join('\n');
+1401:       styleEl.textContent = `#css-probe-sandbox {\n${globalDeclsCss}\n}`;
+1402: 
+1403:       const sandbox = document.getElementById('css-probe-sandbox');
+1404:       sandbox.innerHTML = '';
+1405: 
+1406:       // Resolve every token in its exact scope context
+1407:       for (const key of ['master', 'theme', 'utilities']) {
+1408:         const decls = rawByFile[key];
+1409:         const byScope = new Map();
+1410: 
+1411:         for (const d of decls) {
+1412:           if (!byScope.has(d.scope)) byScope.set(d.scope, []);
+1413:           byScope.get(d.scope).push(d);
+1414:         }
+1415: 
+1416:         const resolvedList = [];
+1417: 
+1418:         for (const [scope, scopeDecls] of byScope.entries()) {
+1419:           const scopeEl = document.createElement('div');
+1420:           const localScopeMap = new Map();
+1421: 
+1422:           for (const d of scopeDecls) {
+1423:             localScopeMap.set(d.name, d);
+1424:             if (!d.isGlobal) {
+1425:               scopeEl.style.setProperty(d.name, d.rawValue);
+1426:             }
+1427:           }
+1428: 
+1429:           sandbox.appendChild(scopeEl);
+1430: 
+1431:           for (const d of scopeDecls) {
+1432:             const chain = traceVariableChain(d.rawValue, localScopeMap);
+1433:             const hasMissingRef = chain.some((step) => step.missing);
+1434: 
+1435:             const probe = document.createElement('div');
+1436:             // Sentinel fallback lets us detect whether the browser actually resolved a valid color
+1437:             const sentinel = 'rgb(1, 2, 3)';
+1438:             probe.style.backgroundColor = sentinel;
+1439:             probe.style.setProperty('--__probe_val', d.rawValue);
+1440:             probe.style.backgroundColor = 'var(--__probe_val)';
+1441:             scopeEl.appendChild(probe);
+1442: 
+1443:             const computed = getComputedStyle(probe).backgroundColor;
+1444:             const isExplicitTransparent = d.rawValue.trim().toLowerCase() === 'transparent';
+1445:             const isValidColor =
+1446:               Boolean(computed) &&
+1447:               computed !== sentinel &&
+1448:               (isExplicitTransparent || computed !== 'rgba(0, 0, 0, 0)' || /color-mix|rgba|transparent/i.test(d.rawValue)) &&
+1449:               !hasMissingRef;
+1450: 
+1451:             const sampled = isValidColor
+1452:               ? sampleColorToHex(computed)
+1453:               : { hex: 'UNRESOLVED', isLight: true, alpha: 0 };
+1454: 
+1455:             resolvedList.push({
+1456:               ...d,
+1457:               chain,
+1458:               computedCss: isValidColor ? computed : 'Unresolved',
+1459:               hex: sampled.hex,
+1460:               isLight: sampled.isLight,
+1461:               isValidColor,
+1462:               hasWarning: hasMissingRef || !isValidColor,
+1463:             });
+1464:           }
+1465:         }
+1466: 
+1467:         state.parsed[key] = resolvedList;
+1468:       }
+1469: 
+1470:       renderAllSections();
+1471:     }
+1472: 
+1473:     /**
+1474:      * Group tokens inside a file by CSS scope.
+1475:      */
+1476:     function groupTokensForFile(tokens) {
+1477:       const groups = new Map();
+1478: 
+1479:       for (const t of tokens) {
+1480:         if (!state.includeThemeAliases && t.isThemeAlias) continue;
+1481:         if (state.unresolvedOnly && !t.hasWarning) continue;
+1482: 
+1483:         if (state.search) {
+1484:           const q = state.search.toLowerCase();
+1485:           const hay = `${t.name} ${t.rawValue} ${t.scope} ${t.hex} ${t.computedCss}`.toLowerCase();
+1486:           if (!hay.includes(q)) continue;
+1487:         }
+1488: 
+1489:         const groupKey = t.scope;
+1490:         if (!groups.has(groupKey)) groups.set(groupKey, []);
+1491:         groups.get(groupKey).push(t);
+1492:       }
+1493: 
+1494:       return groups;
+1495:     }
+1496: 
+1497:     /**
+1498:      * Derive the shared base family key for vertical column alignment.
+1499:      * Example:
+1500:      *   --button-primary, --button-primary-foreground, --color-button-primary-hover -> "button-primary"
+1501:      *   --button-secondary, --button-secondary-hover, --reference-button-secondary-hover -> "button-secondary"
+1502:      *   --paper, --paper-muted, --paper-500 -> "paper"
+1503:      *   --chart-1 .. --chart-5 -> "chart"
+1504:      */
+1505:     function extractBaseFamily(tokenName) {
+1506:       let stem = tokenName.replace(/^--/, '');
+1507: 
+1508:       // Strip common alias/reference prefixes so aliased variants stack with their base
+1509:       stem = stem.replace(/^(reference|color)-/, '');
+1510: 
+1511:       // Iteratively strip trailing role, state, and shade suffixes
+1512:       const suffixPattern =
+1513:         /-(foreground|background|hover-cell-bg|hover-bg|hover-foreground|hover|active|focus-ring|focus|disabled-foreground|disabled|selected-bg|selected-foreground|selected|restricted-foreground|restricted-ring|restricted|range-bg|ring-offset-bg|rate-unavailable-foreground|rate-foreground|muted-foreground|muted|fade|border|ring|bg|fg|text|icon|title|accent|pill|placeholder-text|callout-bg|callout-fg|input-bg|input-fg|error-fg|eyebrow-color|primary-foreground|secondary-foreground|50|100|200|300|400|500|600|700|800|900|950|[1-9])$/;
+1514: 
+1515:       let prev;
+1516:       do {
+1517:         prev = stem;
+1518:         const next = stem.replace(suffixPattern, '');
+1519:         if (next && next !== stem) {
+1520:           stem = next;
+1521:         }
+1522:       } while (stem !== prev);
+1523: 
+1524:       return stem || tokenName.replace(/^--/, '');
+1525:     }
+1526: 
+1527:     /**
+1528:      * Format a base family slug into a readable column heading (e.g. "button-primary" -> "Button Primary").
+1529:      */
+1530:     function formatFamilyLabel(slug) {
+1531:       return slug
+1532:         .split('-')
+1533:         .filter(Boolean)
+1534:         .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+1535:         .join(' ');
+1536:     }
+1537: 
+1538:     /**
+1539:      * Provide a deterministic vertical sort rank inside a stacked column so
+1540:      * base tokens sit on row 1, foreground on row 2, hover on row 3, etc.
+1541:      */
+1542:     function getVariantSortRank(tokenName, baseSlug) {
+1543:       const normalized = tokenName.replace(/^--/, '').replace(/^(reference|color)-/, '');
+1544:       if (normalized === baseSlug) return 0;
+1545: 
+1546:       const suffix = normalized.startsWith(`${baseSlug}-`)
+1547:         ? normalized.slice(baseSlug.length + 1)
+1548:         : normalized;
+1549: 
+1550:       const order = {
+1551:         bg: 1,
+1552:         background: 1,
+1553:         foreground: 2,
+1554:         fg: 2,
+1555:         text: 2,
+1556:         hover: 3,
+1557:         'hover-bg': 3,
+1558:         'hover-foreground': 4,
+1559:         active: 5,
+1560:         focus: 6,
+1561:         'focus-ring': 6,
+1562:         disabled: 7,
+1563:         border: 8,
+1564:         ring: 9,
+1565:         muted: 10,
+1566:         'muted-foreground': 11,
+1567:         fade: 12,
+1568:       };
+1569: 
+1570:       if (suffix in order) {
+1571:         // Put reference-* aliases right after the primary token of the same suffix
+1572:         return order[suffix] * 10 + (tokenName.startsWith('--reference-') ? 1 : 0);
+1573:       }
+1574: 
+1575:       // Numeric shades (50..950 or 1..9) sort ascending
+1576:       if (/^\d+$/.test(suffix)) {
+1577:         return 200 + parseInt(suffix, 10);
+1578:       }
+1579: 
+1580:       return 100;
+1581:     }
+1582: 
+1583:     /**
+1584:      * Partition a scope's tokens into vertically stacked columns grouped by shared base.
+1585:      */
+1586:     function buildAlignedColumns(items) {
+1587:       const colMap = new Map();
+1588: 
+1589:       for (const item of items) {
+1590:         const base = extractBaseFamily(item.name);
+1591:         if (!colMap.has(base)) {
+1592:           colMap.set(base, {
+1593:             base,
+1594:             label: formatFamilyLabel(base),
+1595:             items: [],
+1596:           });
+1597:         }
+1598:         colMap.get(base).items.push(item);
+1599:       }
+1600: 
+1601:       const columns = Array.from(colMap.values());
+1602:       for (const col of columns) {
+1603:         col.items.sort((a, b) => {
+1604:           const rankDiff = getVariantSortRank(a.name, col.base) - getVariantSortRank(b.name, col.base);
+1605:           if (rankDiff !== 0) return rankDiff;
+1606:           return a.name.localeCompare(b.name);
+1607:         });
+1608:       }
+1609: 
+1610:       return columns;
+1611:     }
+1612: 
+1613:     /**
+1614:      * Escape HTML entities safely.
+1615:      */
+1616:     function esc(str) {
+1617:       return String(str)
+1618:         .replace(/&/g, '&amp;')
+1619:         .replace(/</g, '&lt;')
+1620:         .replace(/>/g, '&gt;')
+1621:         .replace(/"/g, '&quot;');
+1622:     }
+1623: 
+1624:     /**
+1625:      * Render all 3 file sections into the main container.
+1626:      */
+1627:     function renderAllSections() {
+1628:       const container = document.getElementById('sections-container');
+1629:       container.innerHTML = '';
+1630: 
+1631:       let totalUnresolved = 0;
+1632:       for (const key of ['master', 'theme', 'utilities']) {
+1633:         totalUnresolved += state.parsed[key].filter((t) => t.hasWarning).length;
+1634:       }
+1635: 
+1636:       const unresolvedBadge = document.getElementById('unresolved-badge');
+1637:       unresolvedBadge.textContent = String(totalUnresolved);
+1638:       unresolvedBadge.classList.toggle('hidden', totalUnresolved === 0);
+1639: 
+1640:       for (const meta of FILE_META) {
+1641:         const allTokens = state.parsed[meta.key];
+1642:         const grouped = groupTokensForFile(allTokens);
+1643: 
+1644:         let visibleCount = 0;
+1645:         for (const list of grouped.values()) visibleCount += list.length;
+1646: 
+1647:         const navCounter = document.getElementById(`nav-count-${meta.key}`);
+1648:         if (navCounter) navCounter.textContent = String(visibleCount);
+1649: 
+1650:         const section = document.createElement('section');
+1651:         section.id = meta.sectionId;
+1652:         section.className = 'scroll-mt-24 space-y-5';
+1653: 
+1654:         const fileUnresolved = allTokens.filter((t) => t.hasWarning).length;
+1655: 
+1656:         section.innerHTML = `
+1657:           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-zinc-200 pb-3">
+1658:             <div>
+1659:               <div class="flex flex-wrap items-center gap-2">
+1660:                 <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md border border-zinc-300 bg-zinc-100 text-zinc-900 inline-flex items-center gap-1.5">
+1661:                   ${meta.icon}
+1662:                   <span>FILE ${meta.num}</span>
+1663:                 </span>
+1664:                 <span class="text-xs font-mono text-zinc-500">${esc(state.sources[meta.key].label)}</span>
+1665:                 ${
+1666:                   fileUnresolved > 0
+1667:                     ? `<span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-900 text-white inline-flex items-center gap-1">${ICONS.alert}<span>${fileUnresolved} unresolved</span></span>`
+1668:                     : ''
+1669:                 }
+1670:               </div>
+1671:               <h2 class="text-xl font-semibold tracking-tight text-zinc-900 mt-2">
+1672:                 ${esc(meta.title)}
+1673:               </h2>
+1674:               <p class="text-xs text-zinc-500 mt-0.5">${esc(meta.subtitle)}</p>
+1675:             </div>
+1676:             <div class="text-xs font-mono text-zinc-500 tabular-nums">
+1677:               Showing <strong class="text-zinc-900">${visibleCount}</strong> of ${allTokens.length} color tokens
+1678:             </div>
+1679:           </div>
+1680:         `;
+1681: 
+1682:         if (visibleCount === 0) {
+1683:           const empty = document.createElement('div');
+1684:           empty.className =
+1685:             'bg-white border border-dashed border-zinc-300 rounded-2xl p-8 text-center text-xs text-zinc-500';
+1686:           empty.textContent = allTokens.length
+1687:             ? 'No color tokens in this file match your current filter.'
+1688:             : 'No color CSS variables were detected in this file.';
+1689:           section.appendChild(empty);
+1690:           container.appendChild(section);
+1691:           continue;
+1692:         }
+1693: 
+1694:         const groupsWrapper = document.createElement('div');
+1695:         groupsWrapper.className = 'space-y-6';
+1696: 
+1697:         for (const [groupName, items] of grouped.entries()) {
+1698:           const groupBlock = document.createElement('div');
+1699:           groupBlock.className = 'space-y-3';
+1700: 
+1701:           groupBlock.innerHTML = `
+1702:             <div class="flex items-center justify-between gap-2">
+1703:               <h3 class="text-xs font-mono font-semibold text-zinc-800 bg-zinc-200/70 px-2.5 py-1 rounded-lg inline-flex items-center gap-2">
+1704:                 <span>${esc(groupName)}</span>
+1705:                 <span class="text-zinc-500 font-normal tabular-nums">${items.length}</span>
+1706:               </h3>
+1707:             </div>
+1708:           `;
+1709: 
+1710:           if (state.viewMode === 'grid') {
+1711:             groupBlock.appendChild(createAlignedSwatchGrid(items));
+1712:           } else {
+1713:             groupBlock.appendChild(createVariableTable(items));
+1714:           }
+1715: 
+1716:           groupsWrapper.appendChild(groupBlock);
+1717:         }
+1718: 
+1719:         section.appendChild(groupsWrapper);
+1720:         container.appendChild(section);
+1721:       }
+1722:     }
+1723: 
+1724:     /**
+1725:      * Render swatch cards stacked vertically by shared base family in aligned columns.
+1726:      * Falls back to a compact horizontal grid for small singleton scopes (e.g. --bg, --fg, --border).
+1727:      */
+1728:     function createAlignedSwatchGrid(items) {
+1729:       const columns = buildAlignedColumns(items);
+1730:       const hasStackedFamilies = columns.some((col) => col.items.length > 1);
+1731: 
+1732:       if (!hasStackedFamilies) {
+1733:         const flatGrid = document.createElement('div');
+1734:         flatGrid.className =
+1735:           'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3';
+1736:         for (const item of items) {
+1737:           flatGrid.appendChild(createSwatchCard(item));
+1738:         }
+1739:         return flatGrid;
+1740:       }
+1741: 
+1742:       // Separate multi-token families (vertical stacks) from standalone singletons
+1743:       const multiCols = columns.filter((col) => col.items.length > 1);
+1744:       const singletons = columns.filter((col) => col.items.length === 1);
+1745: 
+1746:       const wrapper = document.createElement('div');
+1747:       wrapper.className = 'space-y-4';
+1748: 
+1749:       // Determine balanced responsive column count based on number of stacked families
+1750:       const colGridClass =
+1751:         multiCols.length === 1
+1752:           ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start'
+1753:           : multiCols.length === 2
+1754:             ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 items-start'
+1755:             : multiCols.length === 3
+1756:               ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start'
+1757:               : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-start';
+1758: 
+1759:       const columnsGrid = document.createElement('div');
+1760:       columnsGrid.className = colGridClass;
+1761: 
+1762:       for (const col of multiCols) {
+1763:         const colEl = document.createElement('div');
+1764:         colEl.className =
+1765:           'bg-white/70 border border-zinc-200/90 rounded-2xl p-3 space-y-2.5 min-w-0';
+1766: 
+1767:         colEl.innerHTML = `
+1768:           <div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-200/80 px-0.5">
+1769:             <span class="text-xs font-semibold text-zinc-900 truncate flex items-center gap-1.5">
+1770:               <span class="text-zinc-400">${ICONS.columns}</span>
+1771:               <span class="truncate">${esc(col.label)}</span>
+1772:             </span>
+1773:             <span class="text-[10px] font-mono text-zinc-500 bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded-md tabular-nums shrink-0">
+1774:               ${col.items.length}
+1775:             </span>
+1776:           </div>
+1777:         `;
+1778: 
+1779:         const stack = document.createElement('div');
+1780:         stack.className = 'flex flex-col gap-2.5';
+1781:         for (const item of col.items) {
+1782:           stack.appendChild(createSwatchCard(item));
+1783:         }
+1784:         colEl.appendChild(stack);
+1785:         columnsGrid.appendChild(colEl);
+1786:       }
+1787: 
+1788:       wrapper.appendChild(columnsGrid);
+1789: 
+1790:       // Render any standalone single-token items neatly underneath in an aligned row
+1791:       if (singletons.length > 0) {
+1792:         const singleBox = document.createElement('div');
+1793:         singleBox.className =
+1794:           'bg-white/70 border border-zinc-200/90 rounded-2xl p-3 space-y-2.5';
+1795: 
+1796:         singleBox.innerHTML = `
+1797:           <div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-200/80 px-0.5">
+1798:             <span class="text-xs font-semibold text-zinc-700">Standalone Tokens</span>
+1799:             <span class="text-[10px] font-mono text-zinc-500 bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded-md tabular-nums">
+1800:               ${singletons.length}
+1801:             </span>
+1802:           </div>
+1803:         `;
+1804: 
+1805:         const singleGrid = document.createElement('div');
+1806:         singleGrid.className =
+1807:           'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5';
+1808:         for (const s of singletons) {
+1809:           singleGrid.appendChild(createSwatchCard(s.items[0]));
+1810:         }
+1811:         singleBox.appendChild(singleGrid);
+1812:         wrapper.appendChild(singleBox);
+1813:       }
+1814: 
+1815:       return wrapper;
+1816:     }
+1817: 
+1818:     /**
+1819:      * Build a single interactive color swatch card.
+1820:      */
+1821:     function createSwatchCard(item) {
+1822:       const card = document.createElement('button');
+1823:       card.type = 'button';
+1824:       card.className = `group text-left bg-white border ${
+1825:         item.hasWarning ? 'border-dashed border-zinc-900' : 'border-zinc-200 hover:border-zinc-400'
+1826:       } rounded-xl overflow-hidden shadow-xs hover:shadow-sm transition-all flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-zinc-900/20 w-full`;
+1827: 
+1828:       const pillTextClass = item.isLight
+1829:         ? 'bg-white/85 text-zinc-900 border-zinc-900/10'
+1830:         : 'bg-zinc-950/65 text-white border-white/15';
+1831: 
+1832:       const mappedSummary =
+1833:         item.chain.length > 0
+1834:           ? `→ ${item.chain[item.chain.length - 1].varName}`
+1835:           : '';
+1836: 
+1837:       card.innerHTML = `
+1838:         <div class="h-16 w-full swatch-checker relative border-b border-zinc-100">
+1839:           ${
+1840:             item.isValidColor
+1841:               ? `<div class="absolute inset-0" style="background-color: ${esc(item.computedCss)};"></div>`
+1842:               : `<div class="absolute inset-0 bg-zinc-100 flex items-center justify-center gap-1.5 text-[11px] font-mono font-semibold text-zinc-900">${ICONS.alert}<span>UNRESOLVED</span></div>`
+1843:           }
+1844:           <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1">
+1845:             <span class="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded-md border backdrop-blur-xs tabular-nums ${pillTextClass}">
+1846:               ${esc(item.hex)}
+1847:             </span>
+1848:             ${
+1849:               item.hasWarning
+1850:                 ? `<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-zinc-900 text-white inline-flex items-center gap-1" title="Unresolved variable reference">${ICONS.alert}</span>`
+1851:                 : ''
+1852:             }
+1853:           </div>
+1854:         </div>
+1855:         <div class="p-3 flex-1 flex flex-col justify-between gap-1.5 min-w-0 w-full">
+1856:           <div class="min-w-0">
+1857:             <div class="font-mono text-xs font-semibold text-zinc-900 truncate" title="${esc(item.name)}">
+1858:               ${esc(item.name)}
+1859:             </div>
+1860:             <div class="font-mono text-[10px] text-zinc-500 truncate mt-0.5" title="${esc(item.rawValue)}">
+1861:               ${esc(item.rawValue)}
+1862:             </div>
+1863:           </div>
+1864:           ${
+1865:             mappedSummary
+1866:               ? `<div class="text-[10px] font-mono text-zinc-400 truncate pt-1 border-t border-zinc-100">${esc(mappedSummary)}</div>`
+1867:               : ''
+1868:           }
+1869:         </div>
+1870:       `;
+1871: 
+1872:       card.addEventListener('click', () => openDetailModal(item));
+1873:       return card;
+1874:     }
+1875: 
+1876:     /**
+1877:      * Build a structured Variable Map table for a scope group.
+1878:      */
+1879:     function createVariableTable(items) {
+1880:       const wrap = document.createElement('div');
+1881:       wrap.className = 'bg-white border border-zinc-200 rounded-xl overflow-x-auto shadow-xs';
+1882: 
+1883:       const table = document.createElement('table');
+1884:       table.className = 'w-full text-left border-collapse text-xs';
+1885:       table.innerHTML = `
+1886:         <thead>
+1887:           <tr class="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+1888:             <th class="py-2.5 px-3 w-12">Color</th>
+1889:             <th class="py-2.5 px-3">Token Variable</th>
+1890:             <th class="py-2.5 px-3">Declared Value</th>
+1891:             <th class="py-2.5 px-3">Mapped Chain</th>
+1892:             <th class="py-2.5 px-3 text-right">Computed Hex</th>
+1893:           </tr>
+1894:         </thead>
+1895:         <tbody class="divide-y divide-zinc-100"></tbody>
+1896:       `;
+1897: 
+1898:       const tbody = table.querySelector('tbody');
+1899: 
+1900:       for (const item of items) {
+1901:         const tr = document.createElement('tr');
+1902:         tr.className = 'hover:bg-zinc-50 cursor-pointer transition-colors';
+1903: 
+1904:         const chainHtml = item.chain.length
+1905:           ? item.chain
+1906:               .map((s) =>
+1907:                 s.missing
+1908:                   ? `<span class="inline-flex items-center gap-1 text-zinc-900 font-semibold underline decoration-dashed">${ICONS.alert}${esc(s.varName)} (missing)</span>`
+1909:                   : `<span class="text-zinc-700">${esc(s.varName)}</span>`
+1910:               )
+1911:               .join(' <span class="text-zinc-400">→</span> ')
+1912:           : '<span class="text-zinc-400">Direct value</span>';
+1913: 
+1914:         tr.innerHTML = `
+1915:           <td class="py-2 px-3">
+1916:             <div class="w-7 h-7 rounded-lg border ${item.hasWarning ? 'border-dashed border-zinc-900' : 'border-zinc-200'} swatch-checker overflow-hidden relative">
+1917:               ${
+1918:                 item.isValidColor
+1919:                   ? `<div class="absolute inset-0" style="background-color: ${esc(item.computedCss)};"></div>`
+1920:                   : `<div class="absolute inset-0 bg-zinc-100 flex items-center justify-center text-zinc-900">${ICONS.alert}</div>`
+1921:               }
+1922:             </div>
+1923:           </td>
+1924:           <td class="py-2 px-3 font-mono font-semibold text-zinc-900 whitespace-nowrap">${esc(item.name)}</td>
+1925:           <td class="py-2 px-3 font-mono text-[11px] text-zinc-600 max-w-xs truncate" title="${esc(item.rawValue)}">${esc(item.rawValue)}</td>
+1926:           <td class="py-2 px-3 font-mono text-[11px] max-w-xs truncate">${chainHtml}</td>
+1927:           <td class="py-2 px-3 font-mono text-right whitespace-nowrap tabular-nums ${item.hasWarning ? 'text-zinc-900 font-semibold' : 'text-zinc-800'}">
+1928:             ${esc(item.hex)}
+1929:           </td>
+1930:         `;
+1931: 
+1932:         tr.addEventListener('click', () => openDetailModal(item));
+1933:         tbody.appendChild(tr);
+1934:       }
+1935: 
+1936:       wrap.appendChild(table);
+1937:       return wrap;
+1938:     }
+1939: 
+1940:     /**
+1941:      * Open the Token Detail Modal showing full cross-file variable mapping.
+1942:      */
+1943:     let activeModalToken = null;
+1944: 
+1945:     function openDetailModal(item) {
+1946:       activeModalToken = item;
+1947:       const modal = document.getElementById('detail-modal');
+1948:       const fill = document.getElementById('modal-swatch-fill');
+1949: 
+1950:       fill.style.backgroundColor = item.isValidColor ? item.computedCss : 'transparent';
+1951:       document.getElementById('modal-scope-label').textContent = `${state.sources[item.fileKey].label}  ·  ${item.scope}`;
+1952:       document.getElementById('modal-token-name').textContent = item.name;
+1953:       document.getElementById('modal-hex').textContent = item.hex;
+1954:       document.getElementById('modal-rgb').textContent = item.computedCss;
+1955:       document.getElementById('modal-raw').textContent = item.rawValue;
+1956: 
+1957:       const chainEl = document.getElementById('modal-chain');
+1958:       chainEl.innerHTML = '';
+1959: 
+1960:       if (item.chain.length === 0) {
+1961:         chainEl.innerHTML = `<div class="text-zinc-500 text-xs font-sans">Direct color literal (no upstream variable references).</div>`;
+1962:       } else {
+1963:         item.chain.forEach((step, idx) => {
+1964:           const row = document.createElement('div');
+1965:           row.className = `p-2.5 rounded-xl border text-[11px] flex flex-col gap-1 ${
+1966:             step.missing
+1967:               ? 'bg-zinc-100 border-dashed border-zinc-900 text-zinc-900'
+1968:               : 'bg-zinc-50 border-zinc-200 text-zinc-800'
+1969:           }`;
+1970:           row.innerHTML = `
+1971:             <div class="flex items-center justify-between gap-2">
+1972:               <span class="font-semibold inline-flex items-center gap-1">${step.missing ? ICONS.alert : ''}${idx + 1}. ${esc(step.varName)}</span>
+1973:               ${
+1974:                 step.missing
+1975:                   ? `<span class="px-1.5 py-0.5 rounded bg-zinc-900 text-white text-[10px]">UNRESOLVED</span>`
+1976:                   : `<span class="px-1.5 py-0.5 rounded border border-zinc-300 bg-white text-zinc-700 text-[10px]">${esc(state.sources[step.fileKey].label)} (${esc(step.scope)})</span>`
+1977:               }
+1978:             </div>
+1979:             <div class="text-zinc-500 break-all">${esc(step.rawValue)}</div>
+1980:           `;
+1981:           chainEl.appendChild(row);
+1982:         });
+1983:       }
+1984: 
+1985:       modal.classList.remove('hidden');
+1986:       modal.classList.add('flex');
+1987:     }
+1988: 
+1989:     function closeDetailModal() {
+1990:       const modal = document.getElementById('detail-modal');
+1991:       modal.classList.add('hidden');
+1992:       modal.classList.remove('flex');
+1993:     }
+1994: 
+1995:     /**
+1996:      * Copy text safely (supports iframe sandboxes via execCommand fallback).
+1997:      */
+1998:     function copyText(text) {
+1999:       const ta = document.createElement('textarea');
+2000:       ta.value = text;
+2001:       ta.style.position = 'fixed';
+2002:       ta.style.opacity = '0';
+2003:       document.body.appendChild(ta);
+2004:       ta.select();
+2005:       try {
+2006:         document.execCommand('copy');
+2007:         showToast(`Copied ${text}`);
+2008:       } catch {
+2009:         showToast('Could not copy to clipboard', true);
+2010:       }
+2011:       document.body.removeChild(ta);
+2012:     }
+2013: 
+2014:     let toastTimer = null;
+2015:     function showToast(msg, isError = false) {
+2016:       const toast = document.getElementById('toast');
+2017:       const iconEl = document.getElementById('toast-icon');
+2018:       document.getElementById('toast-message').textContent = msg;
+2019:       iconEl.innerHTML = isError ? ICONS.alert : ICONS.check;
+2020:       toast.classList.remove('opacity-0', 'translate-y-2');
+2021:       clearTimeout(toastTimer);
+2022:       toastTimer = setTimeout(() => {
+2023:         toast.classList.add('opacity-0', 'translate-y-2');
+2024:       }, 2200);
+2025:     }
+2026: 
+2027:     /**
+2028:      * Fetch all 3 CSS files from the user-entered paths.
+2029:      */
+2030:     async function loadFromPaths() {
+2031:       const banner = document.getElementById('loader-banner');
+2032:       banner.classList.add('hidden');
+2033:       banner.textContent = '';
+2034: 
+2035:       const errors = [];
+2036: 
+2037:       for (const meta of FILE_META) {
+2038:         const input = document.getElementById(`path-${meta.key}`);
+2039:         const statusEl = document.getElementById(`status-${meta.key}`);
+2040:         const path = input.value.trim();
+2041: 
+2042:         if (!path) {
+2043:           state.sources[meta.key] = { label: 'Empty', css: '' };
+2044:           statusEl.textContent = 'Empty';
+2045:           continue;
+2046:         }
+2047: 
+2048:         statusEl.textContent = 'Fetching...';
+2049:         try {
+2050:           const res = await fetch(path, { cache: 'no-store' });
+2051:           if (!res.ok) throw new Error(`HTTP ${res.status}`);
+2052:           const css = await res.text();
+2053:           state.sources[meta.key] = { label: path, css };
+2054:           statusEl.innerHTML = `${ICONS.check}<span>Loaded</span>`;
+2055:           statusEl.className = 'text-[11px] font-mono text-zinc-900 font-medium inline-flex items-center gap-1';
+2056:         } catch (err) {
+2057:           errors.push(`${meta.title} (${path}): ${err.message}`);
+2058:           statusEl.innerHTML = `${ICONS.alert}<span>Fetch failed</span>`;
+2059:           statusEl.className = 'text-[11px] font-mono text-zinc-900 font-semibold inline-flex items-center gap-1';
+2060:         }
+2061:       }
+2062: 
+2063:       if (errors.length > 0) {
+2064:         banner.classList.remove('hidden');
+2065:         banner.innerHTML = `
+2066:           <div class="font-semibold mb-1.5 flex items-center gap-1.5 text-zinc-900">
+2067:             ${ICONS.alert}
+2068:             <span>Could not fetch one or more paths via HTTP:</span>
+2069:           </div>
+2070:           <ul class="list-disc pl-5 space-y-0.5 font-mono text-[11px] text-zinc-700">
+2071:             ${errors.map((e) => `<li>${esc(e)}</li>`).join('')}
+2072:           </ul>
+2073:           <p class="mt-2 text-zinc-600">
+2074:             <strong class="text-zinc-900">Tip:</strong> If you opened this HTML file directly via <code class="font-mono">file://</code>, browsers block <code class="font-mono">fetch()</code> for security. Either run a local server (e.g. <code class="font-mono">npx serve</code>) in your project root, or use the <strong class="text-zinc-900">Browse</strong> buttons above to select your local CSS files directly.
+2075:           </p>
+2076:         `;
+2077:       } else {
+2078:         showToast('Loaded & mapped all 3 CSS files');
+2079:       }
+2080: 
+2081:       analyzeAllFiles();
+2082:     }
+2083: 
+2084:     /**
+2085:      * Load the embedded reference demo CSS files.
+2086:      */
+2087:     function loadDemoFiles() {
+2088:       document.getElementById('loader-banner').classList.add('hidden');
+2089: 
+2090:       state.sources.master = {
+2091:         label: 'colors.css (Demo)',
+2092:         css: document.getElementById('demo-master-css').textContent,
+2093:       };
+2094:       state.sources.theme = {
+2095:         label: 'index.css (Demo)',
+2096:         css: document.getElementById('demo-theme-css').textContent,
+2097:       };
+2098:       state.sources.utilities = {
+2099:         label: 'utilities.css (Demo)',
+2100:         css: document.getElementById('demo-utilities-css').textContent,
+2101:       };
+2102: 
+2103:       for (const meta of FILE_META) {
+2104:         const statusEl = document.getElementById(`status-${meta.key}`);
+2105:         statusEl.textContent = 'Demo loaded';
+2106:         statusEl.className = 'text-[11px] font-mono text-zinc-500 inline-flex items-center gap-1';
+2107:       }
+2108: 
+2109:       analyzeAllFiles();
+2110:     }
+2111: 
+2112:     /**
+2113:      * Wire up local file pickers (works offline on file:// with zero server needed).
+2114:      */
+2115:     function bindFilePickers() {
+2116:       for (const meta of FILE_META) {
+2117:         const fileInput = document.getElementById(`file-${meta.key}`);
+2118:         const pathInput = document.getElementById(`path-${meta.key}`);
+2119:         const statusEl = document.getElementById(`status-${meta.key}`);
+2120: 
+2121:         fileInput.addEventListener('change', async (e) => {
+2122:           const file = e.target.files && e.target.files[0];
+2123:           if (!file) return;
+2124:           try {
+2125:             const text = await file.text();
+2126:             pathInput.value = file.name;
+2127:             state.sources[meta.key] = { label: file.name, css: text };
+2128:             statusEl.innerHTML = `${ICONS.check}<span>Local file</span>`;
+2129:             statusEl.className = 'text-[11px] font-mono text-zinc-900 font-medium inline-flex items-center gap-1';
+2130:             document.getElementById('loader-banner').classList.add('hidden');
+2131:             analyzeAllFiles();
+2132:             showToast(`Loaded ${file.name}`);
+2133:           } catch {
+2134:             showToast(`Failed to read ${file.name}`, true);
+2135:           }
+2136:         });
+2137:       }
+2138:     }
+2139: 
+2140:     // Floating Scroll-to-Top Button Behavior
+2141:     const scrollTopBtn = document.getElementById('btn-scroll-top');
+2142:     const toggleScrollTopBtn = () => {
+2143:       const show = window.scrollY > 220;
+2144:       scrollTopBtn.classList.toggle('opacity-0', !show);
+2145:       scrollTopBtn.classList.toggle('translate-y-2', !show);
+2146:       scrollTopBtn.classList.toggle('pointer-events-none', !show);
+2147:     };
+2148:     window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+2149:     scrollTopBtn.addEventListener('click', () => {
+2150:       window.scrollTo({ top: 0, behavior: 'smooth' });
+2151:     });
+2152: 
+2153:     // Event bindings
+2154:     document.getElementById('btn-load-paths').addEventListener('click', loadFromPaths);
+2155:     document.getElementById('btn-load-demo').addEventListener('click', () => {
+2156:       loadDemoFiles();
+2157:       showToast('Loaded attached demo files');
+2158:     });
+2159: 
+2160:     document.getElementById('search-input').addEventListener('input', (e) => {
+2161:       state.search = e.target.value.trim();
+2162:       renderAllSections();
+2163:     });
+2164: 
+2165:     document.getElementById('toggle-theme-aliases').addEventListener('change', (e) => {
+2166:       state.includeThemeAliases = e.target.checked;
+2167:       renderAllSections();
+2168:     });
+2169: 
+2170:     document.getElementById('toggle-unresolved-only').addEventListener('change', (e) => {
+2171:       state.unresolvedOnly = e.target.checked;
+2172:       renderAllSections();
+2173:     });
+2174: 
+2175:     document.getElementById('view-grid').addEventListener('click', () => {
+2176:       state.viewMode = 'grid';
+2177:       document.getElementById('view-grid').className =
+2178:         'px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-900 shadow-xs cursor-pointer';
+2179:       document.getElementById('view-table').className =
+2180:         'px-3 py-1.5 text-xs font-medium rounded-lg text-zinc-600 hover:text-zinc-900 cursor-pointer';
+2181:       renderAllSections();
+2182:     });
+2183: 
+2184:     document.getElementById('view-table').addEventListener('click', () => {
+2185:       state.viewMode = 'table';
+2186:       document.getElementById('view-table').className =
+2187:         'px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-900 shadow-xs cursor-pointer';
+2188:       document.getElementById('view-grid').className =
+2189:         'px-3 py-1.5 text-xs font-medium rounded-lg text-zinc-600 hover:text-zinc-900 cursor-pointer';
+2190:       renderAllSections();
+2191:     });
+2192: 
+2193:     document.getElementById('modal-close').addEventListener('click', closeDetailModal);
+2194:     document.getElementById('detail-modal').addEventListener('click', (e) => {
+2195:       if (e.target.id === 'detail-modal') closeDetailModal();
+2196:     });
+2197:     document.addEventListener('keydown', (e) => {
+2198:       if (e.key === 'Escape') closeDetailModal();
+2199:     });
+2200:     document.getElementById('modal-copy-var').addEventListener('click', () => {
+2201:       if (activeModalToken) copyText(`var(${activeModalToken.name})`);
+2202:     });
+2203: 
+2204:     // Initialize on load
+2205:     bindFilePickers();
+2206:     loadDemoFiles();
+2207:   </script>
+2208: </body>
+2209: </html>
+````
+
+## File: assets/icon.svg
 ````xml
 1: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 2: <path d="M7 20.4524C6.225 20.4524 5.53333 20.2857 4.925 19.9524C4.31667 19.6107 3.84167 19.1357 3.5 18.5274C3.16667 17.9191 3 17.2274 3 16.4524V6.45239C3 5.67739 3.16667 4.98573 3.5 4.37739C3.84167 3.76906 4.31667 3.29823 4.925 2.96489C5.53333 2.62323 6.225 2.45239 7 2.45239H17C17.775 2.45239 18.4667 2.62323 19.075 2.96489C19.6833 3.29823 20.1542 3.76906 20.4875 4.37739C20.8292 4.98573 21 5.67739 21 6.45239V16.4524C21 17.2274 20.8292 17.9191 20.4875 18.5274C20.1542 19.1357 19.6833 19.6107 19.075 19.9524C18.4667 20.2857 17.775 20.4524 17 20.4524H7Z" fill="#4D4D4D"/>
@@ -119,7 +2331,7 @@ tailwind/
 6: </svg>
 ````
 
-## File: tailwind/assets/theme.css
+## File: assets/theme.css
 ````css
  1: @import "tailwindcss";
  2: 
@@ -144,7 +2356,7 @@ tailwind/
 21: }
 ````
 
-## File: tailwind/guides/tailwind-advanced-layouts/GUIDE.md
+## File: guides/tailwind-advanced-layouts/GUIDE.md
 ````markdown
   1: ---
   2: name: tailwindcss-advanced-layouts
@@ -725,7 +2937,7 @@ tailwind/
 577: Create systematic tests for all responsive layouts to ensure they work at every breakpoint. Compile the examples using the project’s pinned Tailwind version and test narrow containers, keyboard order, RTL, zoom, scroll access and print output as applicable.
 ````
 
-## File: tailwind/guides/tailwind-design-system/resources/implementation-playbook.md
+## File: guides/tailwind-design-system/resources/implementation-playbook.md
 ````markdown
   1: # Tailwind Design System Implementation Playbook
   2: 
@@ -1394,7 +3606,7 @@ tailwind/
 665: - [Radix Primitives](https://www.radix-ui.com/primitives)
 ````
 
-## File: tailwind/guides/tailwind-design-system/GUIDE.md
+## File: guides/tailwind-design-system/GUIDE.md
 ````markdown
  1: ---
  2: name: "tailwind-design-system"
@@ -1438,7 +3650,7 @@ tailwind/
 40: - Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.
 ````
 
-## File: tailwind/guides/tailwind-patterns/GUIDE.md
+## File: guides/tailwind-patterns/GUIDE.md
 ````markdown
   1: ---
   2: name: "tailwind-patterns"
@@ -1731,7 +3943,7 @@ tailwind/
 289: 5. Keep styling tasks scoped to styling and configuration rather than unrelated business logic or backend features.
 ````
 
-## File: tailwind/guides/tailwind-theme-builder/assets/components.json
+## File: guides/tailwind-theme-builder/assets/components.json
 ````json
  1: {
  2:   "$schema": "https://ui.shadcn.com/schema.json",
@@ -1755,7 +3967,7 @@ tailwind/
 20: }
 ````
 
-## File: tailwind/guides/tailwind-theme-builder/assets/index.css
+## File: guides/tailwind-theme-builder/assets/index.css
 ````css
   1: @import "tailwindcss";
   2: 
@@ -1899,7 +4111,7 @@ tailwind/
 140: }
 ````
 
-## File: tailwind/guides/tailwind-theme-builder/assets/theme-provider.tsx
+## File: guides/tailwind-theme-builder/assets/theme-provider.tsx
 ````typescript
  1: import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
  2: 
@@ -1995,7 +4207,7 @@ tailwind/
 92: }
 ````
 
-## File: tailwind/guides/tailwind-theme-builder/assets/tsconfig.app.json
+## File: guides/tailwind-theme-builder/assets/tsconfig.app.json
 ````json
  1: {
  2:   "compilerOptions": {
@@ -2030,7 +4242,7 @@ tailwind/
 31: }
 ````
 
-## File: tailwind/guides/tailwind-theme-builder/assets/utils.ts
+## File: guides/tailwind-theme-builder/assets/utils.ts
 ````typescript
 1: import { type ClassValue, clsx } from "clsx"
 2: import { twMerge } from "tailwind-merge"
@@ -2040,7 +4252,7 @@ tailwind/
 6: }
 ````
 
-## File: tailwind/guides/tailwind-theme-builder/assets/vite.config.ts
+## File: guides/tailwind-theme-builder/assets/vite.config.ts
 ````typescript
  1: import { defineConfig } from 'vite'
  2: import react from '@vitejs/plugin-react'
@@ -2061,7 +4273,7 @@ tailwind/
 17: })
 ````
 
-## File: tailwind/guides/tailwind-theme-builder/references/migration-guide.md
+## File: guides/tailwind-theme-builder/references/migration-guide.md
 ````markdown
   1: # Migration Guide: Hardcoded Colors → CSS Variables
   2: 
@@ -2378,7 +4590,7 @@ tailwind/
 313: All by editing CSS variables - no component changes needed!
 ````
 
-## File: tailwind/guides/tailwind-theme-builder/GUIDE.md
+## File: guides/tailwind-theme-builder/GUIDE.md
 ````markdown
   1: ---
   2: name: "tailwind-theme-builder"
@@ -2797,7 +5009,7 @@ tailwind/
 415: - Tailwind Dark Mode: https://tailwindcss.com/docs/dark-mode
 ````
 
-## File: tailwind/guides/tailwind-v4-docs/references/docs-source.txt
+## File: guides/tailwind-v4-docs/references/docs-source.txt
 ````
 1: Status: Not initialized
 2: Source: https://github.com/tailwindlabs/tailwindcss.com
@@ -2807,7 +5019,7 @@ tailwind/
 6: Note: Run skills/tailwind-4-docs/scripts/sync_tailwind_docs.py --accept-docs-license to initialize.
 ````
 
-## File: tailwind/guides/tailwind-v4-docs/references/engineering-playbook.md
+## File: guides/tailwind-v4-docs/references/engineering-playbook.md
 ````markdown
   1: # Tailwind Engineering Playbook
   2: 
@@ -3123,7 +5335,7 @@ tailwind/
 312: - prefer deleting complexity over introducing a clever abstraction
 ````
 
-## File: tailwind/guides/tailwind-v4-docs/references/gotchas.md
+## File: guides/tailwind-v4-docs/references/gotchas.md
 ````markdown
  1: # Tailwind CSS v4 gotchas (quick scan)
  2: 
@@ -3149,7 +5361,7 @@ tailwind/
 22: - CSS modules and component `<style>` blocks need `@reference` to access theme vars.
 ````
 
-## File: tailwind/guides/tailwind-v4-docs/scripts/sync_tailwind_docs.py
+## File: guides/tailwind-v4-docs/scripts/sync_tailwind_docs.py
 ````python
   1: from __future__ import annotations
   2: 
@@ -3265,7 +5477,7 @@ tailwind/
 112:     main()
 ````
 
-## File: tailwind/guides/tailwind-v4-docs/GUIDE.md
+## File: guides/tailwind-v4-docs/GUIDE.md
 ````markdown
  1: ---
  2: name: tailwind-4-docs
@@ -3346,7 +5558,7 @@ tailwind/
 77: ---
 ````
 
-## File: tailwind/guides/tailwind-v4-expert/references/1-migration.md
+## File: guides/tailwind-v4-expert/references/1-migration.md
 ````markdown
  1: # 1. Migration from v3 to v4
  2: 
@@ -3422,7 +5634,7 @@ tailwind/
 72: - Most v3 projects can simplify their build pipeline significantly.
 ````
 
-## File: tailwind/guides/tailwind-v4-expert/references/2-design-system.md
+## File: guides/tailwind-v4-expert/references/2-design-system.md
 ````markdown
  1: # 2. The @theme Block & Design Systems
  2: 
@@ -3509,7 +5721,7 @@ tailwind/
 83: Tailwind 4 automatically recognizes the `(--variable-name)` syntax for arbitrary values mapped to variables.
 ````
 
-## File: tailwind/guides/tailwind-v4-expert/references/3-layout-and-containers.md
+## File: guides/tailwind-v4-expert/references/3-layout-and-containers.md
 ````markdown
  1: # 3. Advanced Layout & Container Queries
  2: 
@@ -3585,7 +5797,7 @@ tailwind/
 72: ```
 ````
 
-## File: tailwind/guides/tailwind-v4-expert/references/4-custom-utilities.md
+## File: guides/tailwind-v4-expert/references/4-custom-utilities.md
 ````markdown
  1: # 4. Custom Utilities & @utility
  2: 
@@ -3654,7 +5866,7 @@ tailwind/
 65: **Pro Tip**: If you find yourself using `@apply` heavily inside many components, consider if you should be creating a reusable React component instead of a "utility" that is actually a "component style".
 ````
 
-## File: tailwind/guides/tailwind-v4-expert/GUIDE.md
+## File: guides/tailwind-v4-expert/GUIDE.md
 ````markdown
  1: ---
  2: name: tailwind4-expert
@@ -3754,7 +5966,7 @@ tailwind/
 96: *Updated: January 22, 2026 - 14:59*
 ````
 
-## File: tailwind/references/build-and-migration.md
+## File: references/build-and-migration.md
 ````markdown
  1: # Build and migration
  2: 
@@ -3775,7 +5987,7 @@ tailwind/
 17: Official references [Upgrade guide](https://tailwindcss.com/docs/upgrade-guide) and [Source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files).
 ````
 
-## File: tailwind/references/themes-and-tokens.md
+## File: references/themes-and-tokens.md
 ````markdown
 1: # Themes and tokens
 2: 
@@ -3788,7 +6000,7 @@ tailwind/
 9: Official references [Theme variables](https://tailwindcss.com/docs/theme) and [Dark mode](https://tailwindcss.com/docs/dark-mode).
 ````
 
-## File: tailwind/references/utilities-and-layout.md
+## File: references/utilities-and-layout.md
 ````markdown
  1: # Utilities and layout
  2: 
@@ -3802,7 +6014,7 @@ tailwind/
 10: Official references [Responsive design](https://tailwindcss.com/docs/responsive-design) and [Functions and directives](https://tailwindcss.com/docs/functions-and-directives).
 ````
 
-## File: tailwind/README.md
+## File: README.md
 ````markdown
  1: # Tailwind Master Skill
  2: 
@@ -3823,7 +6035,7 @@ tailwind/
 17: See [the master router](SKILL.md) for all routes and resources.
 ````
 
-## File: tailwind/SKILL.md
+## File: SKILL.md
 ````markdown
  1: ---
  2: name: tailwind
