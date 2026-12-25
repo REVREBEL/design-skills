@@ -108,6 +108,9 @@
     },
     "cloudflare-extended-plugin": {
       "sourceHash": "0291b64f934f408b1bcd73ab27e5e6deca6c54e571f6b902ce9b70795f4d275f"
+    },
+    "hotel-booking-innovation": {
+      "sourceHash": "6b7c17338a7cc8ca8ead03d9eaff2b5a94183100e05e67ed5bcc0e0dd4011ba1"
     }
   }
 }

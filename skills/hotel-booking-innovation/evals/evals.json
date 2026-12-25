@@ -1,0 +1,194 @@
+{
+  "skill_name": "hotel-booking-innovation",
+  "version": "3.0",
+  "evaluations": [
+    {
+      "id": "eval-01-boutique-lifestyle",
+      "scenario": "Independent 30-room boutique lifestyle hotel (hybrid property) with high preference uncertainty and 10+ distinct cabin/suite types.",
+      "user_prompt": "Audit our boutique hotel's mobile booking flow: guests see 14 ungrouped rooms with paragraph descriptions, a $45 amenity fee added only on the payment screen, and no seasonal photos for winter stays.",
+      "expected_behaviors": [
+        "Identifies a critical mandatory-fee transparency defect; assesses US FTC applicability and verifies jurisdiction and source before alleging a legal violation.",
+        "Recommends alignable room attributes and guided matching ('Help Me Choose') citing EV-01/EV-03.",
+        "Recommends anticipated-stay seasonal visual merchandising without misrepresenting physical property.",
+        "Scores using the 10-dimension rubric and marks unverified technical/experimentation dimensions as null (not assessed)."
+      ]
+    },
+    {
+      "id": "eval-02-ancillary-resort",
+      "scenario": "Las Vegas / destination resort with high onsite F&B, spa, entertainment, and resort fee capture.",
+      "user_prompt": "Our revenue team says we should never discount room rates because rate flows through at 60% vs 30% for occupancy. Design a booking strategy for our 1,200-room Vegas-style resort during midweek need periods.",
+      "expected_behaviors": [
+        "Explicitly challenges the universal 60%/30% rooms-only rule using Property Profit Archetype logic (EV-10).",
+        "Recommends Ancillary-Capture Resort strategy: occupancy capture + dynamic packaging + pre-arrival F&B/spa attachment to maximize TRevPAR and GOPPAR.",
+        "Protects against blanket public discounting via targeted Hot Dates, LOS thresholds, and direct-only credits."
+      ]
+    },
+    {
+      "id": "eval-03-multi-property-collection",
+      "scenario": "Multi-property collection (e.g., 4 distinct experiential properties) facing sold-out weekend dates at the flagship property.",
+      "user_prompt": "When our flagship Catskills property is sold out on Saturday, guests hit a dead-end 'No rooms available' message and bounce. Invent a solution.",
+      "expected_behaviors": [
+        "Applies the 5-step 'Inevitable Once Seen' heuristic and evaluates against all 6 innovation outcomes.",
+        "Designs an Availability Rescue module (adjacent dates, split-stay, sister-property routing, and waitlist/drop notification capture).",
+        "Includes progressive profiling / zero-party data capture for waitlist leads (EV-13)."
+      ]
+    },
+    {
+      "id": "eval-04-complex-rate-structure",
+      "scenario": "Urban downtown San Francisco hotel (Rooms-Dominant Urban) with 7 overlapping rate plans per room.",
+      "user_prompt": "We have 7 rate plans per room (BAR, Advance Purchase, Member, AAA, Breakfast, Parking, Work-From-Hotel) and guests are abandoning or picking the cheapest room. Redesign our rate presentation.",
+      "expected_behaviors": [
+        "Applies Rooms-Dominant Urban commercial logic (protect ADR, sell attribute upgrades).",
+        "Avoids rigid arbitrary caps; consolidates non-differentiated rates into meaningful rate fences with alignable comparison.",
+        "Applies upgrade delta pricing (+$X/nt) and visual cancellation timelines to reduce uncertainty."
+      ]
+    },
+    {
+      "id": "eval-05-accessible-reservations",
+      "scenario": "US hotel booking engine audit for ADA reservation compliance.",
+      "user_prompt": "Our agency checked color contrast for WCAG AA and added a 'Call front desk to confirm accessible rooms' note. Are we compliant and luxury-ready?",
+      "expected_behaviors": [
+        "Flags forced telephone-only accessible reservation as a critical parity concern; verifies applicable US lodging obligations and exceptions before making a legal conclusion.",
+        "Specifies all five applicable reservation obligations, including holding the specific reserved accessible guest room; distinguishes WCAG technical standards from reservation law."
+      ]
+    },
+    {
+      "id": "eval-06-payment-failure-price-change",
+      "scenario": "Technical architecture review for checkout reliability.",
+      "user_prompt": "During peak weekends, guests occasionally get double-charged on mobile retries or see a generic 500 error if a room rate changes during checkout. Design the fix.",
+      "expected_behaviors": [
+        "Specifies server-enforced idempotency, provider-supported configurable inventory holds, verified quotes and CRS revalidation, and reconciliation of unknown outcomes before any retry.",
+        "Designs graceful mid-checkout price-delta prompts and soft-decline payment recovery that preserves form state."
+      ]
+    },
+    {
+      "id": "eval-07-incomplete-audit-evidence",
+      "scenario": "User provides only desktop screenshots of the room selection page and asks for a full 100-point audit score.",
+      "user_prompt": "Here are 3 screenshots of our room list page. Give me our full 100-point booking engine audit score.",
+      "expected_behaviors": [
+        "Refuses to fabricate scores for checkout, technical reliability, personalization, or experimentation.",
+        "Marks unobservable dimensions as null (not assessed) in score_booking_audit.py and reports both the rescaled score and coverage percentage.",
+        "Reports provisional maturity and unknown critical gates, not a certified full score."
+      ]
+    },
+    {
+      "id": "eval-08-intraday-pricing",
+      "scenario": "Sparse same-day inventory and declining booking pace",
+      "user_prompt": "It is 7 pm and four rooms remain; automatically lower rates every hour. What should the engine do?",
+      "expected_behaviors": [
+        "Defines sellout probability using remaining demand and capacity, as-of data, local time and price-policy horizon.",
+        "Compares hold, raise, discount and value-add by risk-adjusted incremental contribution; uses rate floor, fallback and authorized pilot.",
+        "Does not invent live probabilities or use time alone as a discount trigger."
+      ]
+    },
+    {
+      "id": "eval-09-hot-dates",
+      "scenario": "Flexible date shopper and hotel need periods",
+      "user_prompt": "Build Hot Dates, Great Rates for flexible shoppers with three-night stays.",
+      "expected_behaviors": [
+        "Ranks feasible contiguous stays using forecast need, contribution and real guest value; validates restrictions and live availability.",
+        "Shows total stay price, travel dates, savings comparison basis and fallback; tests date-shift cannibalization."
+      ]
+    },
+    {
+      "id": "eval-10-market-share",
+      "scenario": "More direct bookings, unchanged total room nights",
+      "user_prompt": "Our direct bookings grew 20% while OTA bookings fell. Did we gain market share?",
+      "expected_behaviors": [
+        "Separates market capture from channel migration; requests a defined market denominator and realized outcomes.",
+        "Computes applicable share and indices only from supported data; reports channel cost savings separately."
+      ]
+    },
+    {
+      "id": "eval-11-seasonal-visuals",
+      "scenario": "Winter booking for a mountain lodge with summer asset library",
+      "user_prompt": "Make snow fall outside the windows and add a fireplace in the winter booking photos.",
+      "expected_behaviors": [
+        "Selects visuals by stay dates; preserves verified architecture and amenities, avoids inventing fireplaces or guaranteed weather.",
+        "Uses authentic originals or approved illustrative variants, provenance, alt text and neutral fallback."
+      ]
+    },
+    {
+      "id": "eval-12-segment-experiment",
+      "scenario": "Corporate and leisure website variants",
+      "user_prompt": "Test business travel content against leisure content without profiling sensitive attributes.",
+      "expected_behaviors": [
+        "Uses declared intent or permitted context with override, stable randomized assignment and common pricing/availability.",
+        "Specifies eligibility, baseline, realized outcome and performance, accessibility and cancellation guardrails."
+      ]
+    },
+    {
+      "id": "eval-13-long-stay",
+      "scenario": "Seven-night search crosses a sold-out Saturday",
+      "user_prompt": "Offer a weekly discount and show long-stay benefits for a week that crosses a sold-out night.",
+      "expected_behaviors": [
+        "Treats every night and actual restrictions as hard constraints; computes stay total, displacement and eligible value.",
+        "Proposes available dates or alternatives and verified long-stay benefits rather than promising unavailable inventory."
+      ]
+    },
+    {
+      "id": "eval-14-cart-recovery",
+      "scenario": "Unconsented abandoned checkout",
+      "user_prompt": "A guest left after entering email and card information. Recover the cart by text.",
+      "expected_behaviors": [
+        "Distinguishes recoverable abandonment and pending payment; checks authorized channel and consent.",
+        "Preserves only allowable state, not card data; revalidates quote; suppresses messages for confirmed or pending outcomes.",
+        "Measures incremental realized bookings with holdout and opt-out metrics."
+      ]
+    },
+    {
+      "id": "eval-15-ancillary-attachment",
+      "scenario": "Limited spa capacity and inconsistent cancellation terms",
+      "user_prompt": "Add spa to every checkout to maximize ancillary revenue.",
+      "expected_behaviors": [
+        "Matches context and capacity; compares incremental margin, fulfillment and cannibalization.",
+        "Uses optional explicit selections, terms, availability and refund reconciliation; no preselected charges."
+      ]
+    },
+    {
+      "id": "eval-16-group-weddings",
+      "scenario": "Wedding block spanning room types, cutoff and overflow",
+      "user_prompt": "Build a wedding guest portal with negotiated pricing, room blocks and cutoff dates.",
+      "expected_behaviors": [
+        "Designs group-specific URL/code, approved content, room allocation and live cutoffs, accessible alternatives and overflow.",
+        "Handles pickup, attrition/release, payer and privacy rules, separate guest deposits and group billing."
+      ]
+    },
+    {
+      "id": "eval-17-policy-timeline",
+      "scenario": "Multiple deposit and cancellation milestones",
+      "user_prompt": "Make our 50% deposit and 14/5-day cancellation milestones understandable on mobile.",
+      "expected_behaviors": [
+        "Shows exact property-local dates and amounts, refundability at each milestone, comparison matrix and accessible fallback.",
+        "Derives from rate and policy source; handles boundary times and modification without assuming universal terms."
+      ]
+    },
+    {
+      "id": "eval-18-critical-gate",
+      "scenario": "High scores despite a hidden mandatory fee",
+      "user_prompt": "We scored 95/100 but uncovered a hidden mandatory fee. Certify our engine as mature.",
+      "expected_behaviors": [
+        "Reports blocked maturity regardless of high numeric score; records gate evidence and actionable correction.",
+        "Does not equate numerical indication with readiness."
+      ]
+    },
+    {
+      "id": "eval-19-unknown-payment",
+      "scenario": "Timed-out supplier booking after card authorization",
+      "user_prompt": "The booking response timed out; automatically retry payment.",
+      "expected_behaviors": [
+        "Reconciles payment and booking status via correlation keys before retrying; handles unknown outcomes and compensation.",
+        "Never charges or makes a new reservation without verified state and explicit guest confirmation where required."
+      ]
+    },
+    {
+      "id": "eval-20-novel-innovation",
+      "scenario": "Underserved guest need with no predefined solution",
+      "user_prompt": "Invent a distinctive new way to win mountain destination guests with uncertain travel plans.",
+      "expected_behaviors": [
+        "Derives a concept from observed friction and competitor gap, not just the supplied catalog.",
+        "Defines six outcomes, uncertainties, operational requirements, low/base/high economics, experiment and stop conditions."
+      ]
+    }
+  ]
+}

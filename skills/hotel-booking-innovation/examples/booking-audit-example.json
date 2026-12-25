@@ -1,0 +1,19 @@
+{
+  "scores": {
+    "decision_architecture": 8,
+    "booking_friction": 7,
+    "commercial_effectiveness": null,
+    "rate_merchandising": 8,
+    "pricing_transparency": 9,
+    "visual_experiential": 8,
+    "personalization": 7,
+    "accessibility_inclusivity": null,
+    "technical_reliability": null,
+    "experimentation_lifecycle": null
+  },
+  "critical_gates": {
+    "pricing_transparency": "pass",
+    "accessibility_inclusivity": "not_assessed",
+    "technical_reliability": "not_assessed"
+  }
+}

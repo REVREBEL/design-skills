@@ -1,0 +1,5 @@
+interface:
+  display_name: "Hotel Booking Innovation"
+  short_description: "Invent, evaluate and optimize hotel booking experiences."
+  icon_small: "./assets/icon.svg"
+  default_prompt: "Use $hotel-booking-innovation to identify evidence-backed guest experience and commercial growth opportunities."
